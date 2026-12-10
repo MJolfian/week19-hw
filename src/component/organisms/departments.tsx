@@ -4,6 +4,7 @@ import PlusBtn from "../atoms/plusebtn";
 import DepartmentsList from "../molecules/departmentslist";
 
 const Departments = () => {
+    
     const {activeTab} = useContext(TabNameContext)
     return (
         <main>
