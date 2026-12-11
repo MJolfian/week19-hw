@@ -19,8 +19,11 @@ export default function DepartmentsList () {
   ];
 
   function specifySelectedDepartmentId (id : number) {
-    setSelectedDepartmentId([...selectedDepartmentId, id]);
-  }
+    setSelectedDepartmentId(prev => {
+        if(prev.includes(id)) return prev;
+        return [...prev, id]; // or:  return [...selectedDepartmentId, id]
+    })
+    }
   console.log(selectedDepartmentId);
   
     return (
