@@ -40,7 +40,7 @@ export default function DepartmentsList () {
                 <p className="grow font-semibold">{item.name}</p>
                 <FaEdit className="text-xl cursor-pointer mr-2"/>
                 <FaRegTrashAlt className="text-xl cursor-pointer mr-1"/>
-                <div className={`hidden ${selectedDepartmentId.map(nums => nums === item.id) ? 'block' : 'hidden'}`}>
+                <div className={`${selectedDepartmentId.map(nums => nums === item.id) ? 'block' : 'hidden'}`}>
                     {
                     employees
                         .filter(emp => emp.departmentId === item.id)
