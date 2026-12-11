@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
+import { FaChevronDown } from "react-icons/fa6";
 
 export default function DepartmentsList () {
 
@@ -39,7 +40,9 @@ export default function DepartmentsList () {
             <div key={item.id} className="flex items-center border border-gray-300 mt-1 py-5 px-2 hover:shadow-xl rounded-xl" onClick={() => specifySelectedDepartmentId(item.id)}>
                 <p className="grow font-semibold">{item.name}</p>
                 <FaEdit className="text-xl cursor-pointer mr-2"/>
-                <FaRegTrashAlt className="text-xl cursor-pointer mr-1"/>
+                <FaRegTrashAlt className="text-xl cursor-pointer mr-2"/>
+                <FaChevronDown className={`transition-transform duration-300 ${selectedDepartmentId.includes(item.id) ? "rotate-180" : ""}`}
+                />
             </div>
             <div className={`${selectedDepartmentId.includes(item.id) ? 'block' : 'hidden'} w-9/10 mx-auto bg-cyan-800 px-2 pb-2 pt-4`}>
                 {
