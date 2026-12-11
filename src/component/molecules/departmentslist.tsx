@@ -40,17 +40,17 @@ export default function DepartmentsList () {
                 <p className="grow font-semibold">{item.name}</p>
                 <FaEdit className="text-xl cursor-pointer mr-2"/>
                 <FaRegTrashAlt className="text-xl cursor-pointer mr-1"/>
-                <div className={`${selectedDepartmentId.includes(item.id) ? 'block' : 'hidden'}`}>
-                    {
-                    employees
-                        .filter(emp => emp.departmentId === item.id)
-                        .map(emp => <div key={emp.id} className="flex items-center border border-gray-300 mt-1 py-5 px-2 hover:shadow-xl rounded-xl">
-                        <p className="grow font-semibold">{emp.name}</p>
-                        <FaEdit className="text-xl cursor-pointer mr-2"/>
-                        <FaRegTrashAlt className="text-xl cursor-pointer mr-1"/>
-                        </div>)
-                    }
-                </div>
+            </div>
+            <div className={`${selectedDepartmentId.includes(item.id) ? 'block' : 'hidden'} w-9/10 mx-auto bg-cyan-800 px-2 pb-2 pt-4`}>
+                {
+                employees
+                    .filter(emp => emp.departmentId === item.id)
+                    .map(emp => <div key={emp.id} className="flex items-center bg-white border border-gray-300 mt-1 py-5 px-2 hover:border-gray-800 rounded-xl">
+                    <p className="grow font-semibold">{emp.name}</p>
+                    <FaEdit className="text-xl cursor-pointer mr-2"/>
+                    <FaRegTrashAlt className="text-xl cursor-pointer mr-1"/>
+                    </div>)
+                }
             </div>
         </section>
             ))
