@@ -22,9 +22,9 @@ export default function DepartmentsList () {
 
     setSelectedDepartmentId(prev => {
         if(prev.includes(id)){
-            const index = prev.indexOf(id);
-            prev.splice(index,1);
-            return prev;
+            // const index = prev.indexOf(id); prev.splice(index,1); return prev;
+            // or the better way is: 👇
+            return prev.filter(item => item !== id)
         }
         return [...prev, id]; // or:  return [...selectedDepartmentId, id]
     })
@@ -40,7 +40,7 @@ export default function DepartmentsList () {
                 <p className="grow font-semibold">{item.name}</p>
                 <FaEdit className="text-xl cursor-pointer mr-2"/>
                 <FaRegTrashAlt className="text-xl cursor-pointer mr-1"/>
-                <div className={`${selectedDepartmentId.map(nums => nums === item.id) ? 'block' : 'hidden'}`}>
+                <div className={`${selectedDepartmentId.includes(item.id) ? 'block' : 'hidden'}`}>
                     {
                     employees
                         .filter(emp => emp.departmentId === item.id)
