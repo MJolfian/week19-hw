@@ -1,10 +1,15 @@
 import { useState } from "react";
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa6";
+import ModalDepartmentDelete from "./modal-delete-department";
+
+export type TModal = 'edit' | 'delete' | null ;
 
 export default function DepartmentsList () {
 
     const [selectedDepartmentId, setSelectedDepartmentId] = useState<number[]>([]);
+    const [activeModal, setActiveModal] = useState<TModal>(null)
+
 
     const departments: IDepartment[] = [
     { id: 1, name: "Health & Safety" },
@@ -40,9 +45,8 @@ export default function DepartmentsList () {
             <div key={item.id} className="flex items-center border border-gray-300 mt-1 py-5 px-2 hover:shadow-xl rounded-xl" onClick={() => specifySelectedDepartmentId(item.id)}>
                 <p className="grow font-semibold">{item.name}</p>
                 <FaEdit className="text-xl cursor-pointer mr-2"/>
-                <FaRegTrashAlt className="text-xl cursor-pointer mr-2"/>
-                <FaChevronDown className={`transition-transform duration-300 ${selectedDepartmentId.includes(item.id) ? "rotate-180" : ""}`}
-                />
+                <FaRegTrashAlt className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal('delete')}/>
+                <FaChevronDown className={`transition-transform duration-300 ${selectedDepartmentId.includes(item.id) ? "rotate-180" : ""}` } onClick={() => setActiveModal('edit')}/>
             </div>
             <div className={`${selectedDepartmentId.includes(item.id) ? 'block' : 'hidden'} w-9/10 mx-auto bg-cyan-800 px-2 pb-2 pt-4`}>
                 {
@@ -58,6 +62,7 @@ export default function DepartmentsList () {
         </section>
             ))
         }
+        {activeModal === 'delete' && <ModalDepartmentDelete setActiveModal={setActiveModal}/>}
     </>
     )
 }
