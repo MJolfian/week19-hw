@@ -1,14 +1,17 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa6";
 import ModalDepartmentDelete from "./modal-delete-department";
+import ModalDepartmentAdd from "./modal-add-department";
+import { ModalDepartmentContext } from "../../contexts/modal-department-provider";
 
-export type TModal = 'edit' | 'delete' | null ;
+
 
 export default function DepartmentsList () {
 
     const [selectedDepartmentId, setSelectedDepartmentId] = useState<number[]>([]);
-    const [activeModal, setActiveModal] = useState<TModal>(null)
+    const {activeModal, setActiveModal} = useContext(ModalDepartmentContext)
+    
 
 
     const departments: IDepartment[] = [
@@ -63,6 +66,7 @@ export default function DepartmentsList () {
             ))
         }
         {activeModal === 'delete' && <ModalDepartmentDelete setActiveModal={setActiveModal}/>}
+        {activeModal === 'add' && <ModalDepartmentAdd setActiveModal={setActiveModal}/>}
     </>
     )
 }

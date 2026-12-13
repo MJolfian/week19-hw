@@ -2,10 +2,10 @@
 import type React from "react";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { IoWarningOutline } from "react-icons/io5";
-import type { TModal } from "./departmentslist";
+import type { TModal } from "../../contexts/modal-department-provider.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
-interface IDeleteModal {
+export interface IDeleteModal {
   setActiveModal : Dispatch<SetStateAction<TModal>>
 }
 
