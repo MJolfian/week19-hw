@@ -1,12 +1,12 @@
-import { createContext, useState, type ReactNode } from "react";
+import { createContext, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 
 
 interface IModalDepartmentContext {
     activeModal : TModal,
-    setActiveModal : (modal:TModal) => void
+    setActiveModal : Dispatch<SetStateAction<TModal>>
 }
 
-export type TModal = 'add' | 'edit' | 'delete' | null ;
+export type TModal = 'addD' | 'addE' | 'edit' | 'delete' | null ;
 
 export const ModalDepartmentContext = createContext<IModalDepartmentContext>({activeModal : null, setActiveModal : () => undefined});
 

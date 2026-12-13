@@ -27,7 +27,7 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
           </div>
 
           <button className="rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700">
-            <IoClose className="text-2xl" />
+            <IoClose className="text-2xl" onClick={() => setActiveModal(null)}/>
           </button>
         </div>
 

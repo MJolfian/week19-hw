@@ -47,9 +47,9 @@ export default function DepartmentsList () {
                 <section className="pt-5">
             <div key={item.id} className="flex items-center border border-gray-300 mt-1 py-5 px-2 hover:shadow-xl rounded-xl" onClick={() => specifySelectedDepartmentId(item.id)}>
                 <p className="grow font-semibold">{item.name}</p>
-                <FaEdit className="text-xl cursor-pointer mr-2"/>
+                <FaEdit className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal('edit')}/>
                 <FaRegTrashAlt className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal('delete')}/>
-                <FaChevronDown className={`transition-transform duration-300 ${selectedDepartmentId.includes(item.id) ? "rotate-180" : ""}` } onClick={() => setActiveModal('edit')}/>
+                <FaChevronDown className={`transition-transform duration-300 ${selectedDepartmentId.includes(item.id) ? "rotate-180" : ""}` }/>
             </div>
             <div className={`${selectedDepartmentId.includes(item.id) ? 'block' : 'hidden'} w-9/10 mx-auto bg-cyan-800 px-2 pb-2 pt-4`}>
                 {
@@ -66,7 +66,7 @@ export default function DepartmentsList () {
             ))
         }
         {activeModal === 'delete' && <ModalDepartmentDelete setActiveModal={setActiveModal}/>}
-        {activeModal === 'add' && <ModalDepartmentAdd setActiveModal={setActiveModal}/>}
+        {activeModal === 'addD' && <ModalDepartmentAdd setActiveModal={setActiveModal}/>}
     </>
     )
 }
