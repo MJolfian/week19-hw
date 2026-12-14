@@ -66,7 +66,7 @@ export default function DepartmentsList () {
             ))
         }
         {activeModal === 'delete' && <ModalDepartmentDelete setActiveModal={setActiveModal}/>}
-        {activeModal === 'addD' && <ModalDepartmentAdd setActiveModal={setActiveModal}/>}
+        {activeModal === 'addD' || activeModal === 'edit' && <ModalDepartmentAdd setActiveModal={setActiveModal}/>}
     </>
     )
 }

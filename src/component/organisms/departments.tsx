@@ -3,6 +3,7 @@ import { TabNameContext } from "../../contexts/tab-name-provider";
 import PlusBtn from "../atoms/plusebtn";
 import DepartmentsList from "../molecules/departmentslist";
 import { ModalDepartmentContext } from "../../contexts/modal-department-provider";
+import EmployeesList from "./employees";
 
 const Departments = () => {
     const {setActiveModal} = useContext(ModalDepartmentContext)
@@ -18,7 +19,7 @@ const Departments = () => {
                 <h1 className="text-xl font-semibold">{activeTab === 'departments' ? 'Departments List' : 'Employees List'}</h1>
                 <PlusBtn onclick={handleClick}/>
             </section>
-            <DepartmentsList/>
+            {activeTab === 'departments' ? <DepartmentsList/> : <EmployeesList/>}
         </main>
     )
 }
