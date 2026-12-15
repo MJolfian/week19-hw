@@ -1,7 +1,7 @@
 import Header from './component/molecules/header'
 import TabNameProvider from './contexts/tab-name-provider'
 import ModalDepartmentProvider from './contexts/modal-department-provider'
-import Main from './component/organisms/employees'
+import Main from './component/organisms/main-or-body'
 
 function App() {
 

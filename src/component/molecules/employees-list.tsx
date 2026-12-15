@@ -10,9 +10,8 @@ export default function EmployeesList () {
   ];
 
     return (
-        <section>
-            {employees.map(emp => 
-                <div key={emp.id} className="flex items-center bg-white border border-gray-300 mt-1 py-5 px-2 hover:border-gray-800 rounded-xl">
+        <section className="border border-red-600">
+            {employees.map(emp => <div key={emp.id} className="flex items-center bg-white border border-gray-300 mt-1 py-5 px-2 hover:border-gray-800 rounded-xl">
                     <p className="grow font-semibold">{emp.name}</p>
                     <FaEdit className="text-xl cursor-pointer mr-2"/>
                     <FaRegTrashAlt className="text-xl cursor-pointer mr-1"/>

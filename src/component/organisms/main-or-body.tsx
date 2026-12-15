@@ -13,6 +13,7 @@ const Main = () => {
         if (activeTab === "departments") setActiveModal('addD')
             else setActiveModal('addE')
     }
+    
     return (
         <main>
             <section className="mt-2 flex items-center justify-between">

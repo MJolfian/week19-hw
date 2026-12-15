@@ -3,7 +3,7 @@ import type { TabName } from "../component/atoms/tab";
 
 export interface ITabNameContext {
     activeTab : TabName,
-    setActiveTab : (_:TabName) => void
+    setActiveTab : (tab:TabName) => void
     }
 
 export const TabNameContext = createContext<ITabNameContext>({activeTab : 'departments', setActiveTab : () => undefined});

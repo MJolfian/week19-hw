@@ -20,7 +20,7 @@ export default function EmployeesForm () {
           <select name="departments" id="dep" className="text-sm border border-gray-200 pl-2 py-1 rounded-sm w-full focus:border-black">
             <option value='all'>select department</option>
             {departments.map(item => {
-              return <option value={item.id}>{item.name}</option>
+              return <option key={item.id} value={item.id}>{item.name}</option>
             })}
           </select>
           </div>
