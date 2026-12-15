@@ -5,7 +5,7 @@ import DepartmentsList from "../molecules/departmentslist";
 import { ModalDepartmentContext } from "../../contexts/modal-department-provider";
 import Employees from "../molecules/employees-form";
 
-const Departments = () => {
+const Main = () => {
     const {setActiveModal} = useContext(ModalDepartmentContext)
     const {activeTab} = useContext(TabNameContext)
 
@@ -23,4 +23,4 @@ const Departments = () => {
         </main>
     )
 }
-export default Departments;
+export default Main;
