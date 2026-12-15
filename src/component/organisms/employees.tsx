@@ -1,5 +1,11 @@
-export default function EmployeesList () {
+import EmployeesForm from "../molecules/employees-form";
+import EmployeesList from "../molecules/employees-list";
+
+export default function Employees () {
     return (
-        <div></div>
+        <>
+        <EmployeesForm/>
+        <EmployeesList/>
+        </>
     )
 }
