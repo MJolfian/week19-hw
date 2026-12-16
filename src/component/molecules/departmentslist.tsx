@@ -3,14 +3,14 @@ import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import { FaChevronDown } from "react-icons/fa6";
 import ModalDepartmentDelete from "./modal-delete-department";
 import ModalDepartmentAdd from "./modal-add-department";
-import { ModalDepartmentContext } from "../../contexts/modal-department-provider";
+import { activeModalContext } from "../../contexts/modal-department-provider";
 
 
 
 export default function DepartmentsList () {
 
     const [selectedDepartmentId, setSelectedDepartmentId] = useState<number[]>([]);
-    const {activeModal, setActiveModal} = useContext(ModalDepartmentContext)
+    const {activeModal, setActiveModal} = useContext(activeModalContext)
     
 
 

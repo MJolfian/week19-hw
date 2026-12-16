@@ -2,11 +2,11 @@ import { useContext } from "react";
 import { TabNameContext } from "../../contexts/tab-name-provider";
 import PlusBtn from "../atoms/plusebtn";
 import DepartmentsList from "../molecules/departmentslist";
-import { ModalDepartmentContext } from "../../contexts/modal-department-provider";
-import Employees from "../molecules/employees-form";
+import { activeModalContext } from "../../contexts/modal-department-provider";
+import Employees from "../organisms/employees";
 
 const Main = () => {
-    const {setActiveModal} = useContext(ModalDepartmentContext)
+    const {setActiveModal} = useContext(activeModalContext)
     const {activeTab} = useContext(TabNameContext)
 
     function handleClick () {

@@ -1,21 +1,21 @@
 import { createContext, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 
 
-interface IModalDepartmentContext {
+interface IActiveModalContext {
     activeModal : TModal,
     setActiveModal : Dispatch<SetStateAction<TModal>>
 }
 
 export type TModal = 'addD' | 'addE' | 'edit' | 'delete' | null ;
 
-export const ModalDepartmentContext = createContext<IModalDepartmentContext>({activeModal : null, setActiveModal : () => undefined});
+export const activeModalContext = createContext<IActiveModalContext>({activeModal : null, setActiveModal : () => undefined});
 
 const ModalDepartmentProvider = ({children} : {children : ReactNode}) => {
     const [activeModal, setActiveModal] = useState<TModal>(null)
     return (
-        <ModalDepartmentContext.Provider value={{activeModal, setActiveModal}}>
+        <activeModalContext.Provider value={{activeModal, setActiveModal}}>
             {children}
-        </ModalDepartmentContext.Provider>
+        </activeModalContext.Provider>
     )
 }
 export default ModalDepartmentProvider
