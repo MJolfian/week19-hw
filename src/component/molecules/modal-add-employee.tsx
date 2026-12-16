@@ -4,13 +4,18 @@ import { FaUserPlus } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import { activeModalContext } from "../../contexts/modal-department-provider";
 import { useForm } from "react-hook-form";
-import type { TModalAddEmployeeFormValues } from "../../validation/modal-add-employee-validation";
+import { modalAddEmployeeValidationSchema, type TModalAddEmployeeFormValues } from "../../validation/modal-add-employee-validation";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 const ModalEmployeeAdd = () => {
   
-  const {register, handleSubmit} = useForm<TModalAddEmployeeFormValues>();
+  const {register, handleSubmit, formState : {errors}} = useForm<TModalAddEmployeeFormValues>({
+    resolver : zodResolver(modalAddEmployeeValidationSchema),
+    // mode : 
+  });
   const {setActiveModal} = useContext(activeModalContext);
 
+  
   function onSubmit (data : TModalAddEmployeeFormValues) {
 
   }
@@ -49,6 +54,7 @@ const ModalEmployeeAdd = () => {
               placeholder="Enter employee name..."
               className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
+            {errors.name && <p className="text-xs text-red-500 ml-1">{errors.name.message}</p>}
           </div>
 
           <div>
@@ -61,6 +67,7 @@ const ModalEmployeeAdd = () => {
               placeholder="example@email.com"
               className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
+            {errors.email && <p className="text-xs text-red-500 ml-1">{errors.email.message}</p>}
           </div>
 
           <div>
@@ -79,6 +86,7 @@ const ModalEmployeeAdd = () => {
               <option value="2">IT</option>
               <option value="3">Finance</option>
             </select>
+            {errors.department && <p className="text-xs text-red-500 ml-1">{errors.department.message}</p>}
           </div>
 
         </form>
