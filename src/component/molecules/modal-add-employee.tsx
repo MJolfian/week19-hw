@@ -6,6 +6,7 @@ import { activeModalContext } from "../../contexts/modal-department-provider";
 import { useForm } from "react-hook-form";
 import { modalAddEmployeeValidationSchema, type TModalAddEmployeeFormValues } from "../../validation/modal-add-employee-validation";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { da } from "zod/locales";
 
 const ModalEmployeeAdd = () => {
   
@@ -17,7 +18,10 @@ const ModalEmployeeAdd = () => {
 
   
   function onSubmit (data : TModalAddEmployeeFormValues) {
-
+    console.log('submitted');
+    
+    console.log(data.name , typeof data.name);
+    
   }
 
   return (
