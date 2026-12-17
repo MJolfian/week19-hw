@@ -46,7 +46,7 @@ const ModalEmployeeAdd = () => {
         </div>
 
         {/* Inputs */}
-        <form id="modal-add-employee-form" className="mb-6 flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
+        <form id="modal-add-employee-form" className="mb-6 flex flex-col gap-4" onSubmit={() => handleSubmit(onSubmit)}>
 
           <div>
             <label className="mb-2 block text-sm font-medium text-gray-700">
@@ -83,7 +83,7 @@ const ModalEmployeeAdd = () => {
               defaultValue=""
               className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-600 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             >
-              <option value="" disabled>
+              <option value="">
                 Select a department
               </option>
               <option value="1">Health & Safety</option>
