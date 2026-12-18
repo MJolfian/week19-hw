@@ -8,4 +8,6 @@ export const modalAddEmployeeValidationSchema = z.object({
     department : z.string().min(1, 'Please select a department (Required)').transform(Number) // or: .transform(value => Number(value))
 })
 
+export type TEmployeeInput = z.input<typeof modalAddEmployeeValidationSchema>;
+export type TEmployeeOutput = z.output<typeof modalAddEmployeeValidationSchema>;
 export type TModalAddEmployeeFormValues = z.infer<typeof modalAddEmployeeValidationSchema>

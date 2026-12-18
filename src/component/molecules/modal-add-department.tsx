@@ -10,6 +10,7 @@ export interface IAddModal {
 }
 
 const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
+  
   return (
     <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal(null)}>
       <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl" onClick={event => event.stopPropagation()}>

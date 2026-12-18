@@ -5,7 +5,7 @@ import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <section className='w-9/10 max-w-150'>
+    <section className='w-9/10 max-w-200'>
       <App />
     </section>
   </StrictMode>,

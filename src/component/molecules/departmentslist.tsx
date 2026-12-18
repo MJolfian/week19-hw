@@ -27,6 +27,22 @@ export default function DepartmentsList () {
     { id: 4, name: "Amir", email: "amir@gmail.com", departmentId: 3 },
   ];
 
+  function specifyDepartmentName (id : number) {
+    switch (id) {
+        case 1:
+            return 'Health & Safety'
+            break;
+        case 2:
+            return 'IT'
+            break;
+        case 3:
+            return 'Finance'
+            break;
+        default:
+            return undefined
+    }
+  }
+
   function specifySelectedDepartmentId (id : number) {
 
     setSelectedDepartmentId(prev => {
@@ -45,10 +61,11 @@ export default function DepartmentsList () {
         {
             departments.map(item => (
                 <section className="pt-5">
-            <div key={item.id} className="flex items-center border border-gray-300 mt-1 py-5 px-2 hover:shadow-xl rounded-xl" onClick={() => specifySelectedDepartmentId(item.id)}>
-                <p className="grow font-semibold">{item.name}</p>
-                <FaEdit className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal('edit')}/>
-                <FaRegTrashAlt className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal('delete')}/>
+            <div key={item.id} className="flex items-center tracking-wide border border-gray-300 mt-1 py-5 px-2 hover:shadow-xl rounded-xl" onClick={() => specifySelectedDepartmentId(item.id)}>
+                <p className="flex-1 font-semibold">{item.name}</p>
+                <span className="text-sm flex-1">Employee Count: {employees.filter(emp => emp.departmentId === item.id).length}</span>
+                <FaEdit className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal('editD')}/>
+                <FaRegTrashAlt className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal('deleteD')}/>
                 <FaChevronDown className={`transition-transform duration-300 ${selectedDepartmentId.includes(item.id) ? "rotate-180" : ""}` }/>
             </div>
             <div className={`${selectedDepartmentId.includes(item.id) ? 'block' : 'hidden'} w-9/10 mx-auto bg-cyan-800 px-2 pb-2 pt-4`}>
@@ -56,17 +73,19 @@ export default function DepartmentsList () {
                 employees
                     .filter(emp => emp.departmentId === item.id)
                     .map(emp => <div key={emp.id} className="flex items-center bg-white border border-gray-300 mt-1 py-5 px-2 hover:border-gray-800 rounded-xl">
-                    <p className="grow font-semibold">{emp.name}</p>
+                    <p className="flex-2 font-semibold ml-1 tracking-wide">{emp.name}</p>
+                    <span className="flex-3 text-sm">department: {specifyDepartmentName(emp.departmentId)}</span>
+                    <span className="flex-3 text-sm">email: {(emp.email)}</span>
                     <FaEdit className="text-xl cursor-pointer mr-2"/>
                     <FaRegTrashAlt className="text-xl cursor-pointer mr-1"/>
-                    </div>)
+                </div>)
                 }
             </div>
         </section>
             ))
         }
-        {activeModal === 'delete' && <ModalDepartmentDelete setActiveModal={setActiveModal}/>}
-        {(activeModal === 'addD' || activeModal === 'edit') && <ModalDepartmentAdd setActiveModal={setActiveModal}/>}
+        {activeModal === 'deleteD' && <ModalDepartmentDelete setActiveModal={setActiveModal}/>}
+        {(activeModal === 'addD' || activeModal === 'editD') && <ModalDepartmentAdd setActiveModal={setActiveModal}/>}
     </>
     )
 }
