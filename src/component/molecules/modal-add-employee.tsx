@@ -20,7 +20,7 @@ const {register, handleSubmit, formState: { errors }} = useForm<TEmployeeInput, 
   const {setActiveModal} = useContext(activeModalContext);
 
   
-  function onSubmit (data : TModalAddEmployeeFormValues) {
+  function onSubmit (data : TEmployeeOutput) {
     console.log('submitted');
     
     console.log(data.department , typeof data.department);

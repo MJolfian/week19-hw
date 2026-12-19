@@ -5,7 +5,7 @@ import type { TModal } from "../../contexts/modal-department-provider.tsx";
 import type { Dispatch, SetStateAction } from "react";
 import type React from "react";
 import { useForm } from "react-hook-form";
-import { modalAddDepartmentValidationSchema, type TModalAddDepartmentFormValues } from "../../validation/modal-add-validation.ts";
+import { modalAddDepartmentValidationSchema, type TModalAddDepartmentFormValuesInput, type TModalAddDepartmentFormValuesOuput } from "../../validation/modal-add-validation.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 export interface IAddModal {
@@ -14,11 +14,11 @@ export interface IAddModal {
 
 const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
 
-  const {register, handleSubmit, formState : {errors}} = useForm<TModalAddDepartmentFormValues>({
+  const {register, handleSubmit, formState : {errors}} = useForm<TModalAddDepartmentFormValuesInput,any,TModalAddDepartmentFormValuesOuput>({
     resolver : zodResolver(modalAddDepartmentValidationSchema)
   });
 
-  function onSubmit (data : TModalAddDepartmentFormValues) {
+  function onSubmit (data : TModalAddDepartmentFormValuesOuput) {
 
   }
   

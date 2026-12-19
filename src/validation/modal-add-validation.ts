@@ -1,5 +1,5 @@
 import z from "zod";
-
+// add employee modal
 export const modalAddEmployeeValidationSchema = z.object({
     name : z.string().trim().nonempty('Please enter the employee name (Required)').min(5, 'Name must be at least 5 characters'),
     // is equal to : z.string().trim().min(1, 'Please enter the employee name (Required)').min(5, 'Name must be at least 5 characters')
@@ -12,8 +12,11 @@ export type TEmployeeInput = z.input<typeof modalAddEmployeeValidationSchema>;
 export type TEmployeeOutput = z.output<typeof modalAddEmployeeValidationSchema>;
 export type TModalAddEmployeeFormValues = z.infer<typeof modalAddEmployeeValidationSchema>
 
+
+// add department modal
 export const modalAddDepartmentValidationSchema = z.object({
     name : modalAddEmployeeValidationSchema.shape.name
 })
 
-export type TModalAddDepartmentFormValues = z.infer<typeof modalAddEmployeeValidationSchema>;
+export type TModalAddDepartmentFormValuesInput = z.input<typeof modalAddEmployeeValidationSchema>;
+export type TModalAddDepartmentFormValuesOuput = z.output<typeof modalAddEmployeeValidationSchema>;
