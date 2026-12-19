@@ -11,3 +11,9 @@ export const modalAddEmployeeValidationSchema = z.object({
 export type TEmployeeInput = z.input<typeof modalAddEmployeeValidationSchema>;
 export type TEmployeeOutput = z.output<typeof modalAddEmployeeValidationSchema>;
 export type TModalAddEmployeeFormValues = z.infer<typeof modalAddEmployeeValidationSchema>
+
+export const modalAddDepartmentValidationSchema = z.object({
+    name : modalAddEmployeeValidationSchema.shape.name
+})
+
+export type TModalAddDepartmentFormValues = z.infer<typeof modalAddEmployeeValidationSchema>;

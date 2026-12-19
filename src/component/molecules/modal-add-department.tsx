@@ -5,13 +5,23 @@ import type { TModal } from "../../contexts/modal-department-provider.tsx";
 import type { Dispatch, SetStateAction } from "react";
 import type React from "react";
 import { useForm } from "react-hook-form";
+import { modalAddDepartmentValidationSchema, type TModalAddDepartmentFormValues } from "../../validation/modal-add-validation.ts";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 export interface IAddModal {
   setActiveModal : Dispatch<SetStateAction<TModal>>
 }
 
 const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
-  const {register} = useForm();
+
+  const {register, handleSubmit, formState : {errors}} = useForm<TModalAddDepartmentFormValues>({
+    resolver : zodResolver(modalAddDepartmentValidationSchema)
+  });
+
+  function onSubmit (data : TModalAddDepartmentFormValues) {
+
+  }
+  
   return (
     <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal(null)}>
       <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl" onClick={event => event.stopPropagation()}>
@@ -34,17 +44,18 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
         </div>
 
         {/* Input */}
-        <div className="mb-6">
+        <form className="mb-6" onSubmit={handleSubmit(onSubmit)}>
           <label className="mb-2 block text-sm font-medium text-gray-700">
             Department Name
           </label>
 
-          <input
+          <input {...register('name')}
             type="text"
             placeholder="Enter department name..."
             className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           />
-        </div>
+          {errors.name && <p className="text-xs text-red-500 ml-1">{errors.name.message}</p>}
+        </form>
 
         {/* Buttons */}
         <div className="flex gap-3">

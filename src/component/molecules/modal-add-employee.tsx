@@ -4,7 +4,7 @@ import { FaUserPlus } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import { activeModalContext } from "../../contexts/modal-department-provider";
 import { useForm } from "react-hook-form";
-import { modalAddEmployeeValidationSchema, type TEmployeeInput, type TEmployeeOutput, type TModalAddEmployeeFormValues } from "../../validation/modal-add-employee-validation";
+import { modalAddEmployeeValidationSchema, type TEmployeeInput, type TEmployeeOutput, type TModalAddEmployeeFormValues } from "../../validation/modal-add-validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 
