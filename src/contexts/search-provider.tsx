@@ -8,7 +8,7 @@ interface IFilter {
     search : string,
     department : number
 }
-export const FilterContext = createContext<ISearchContext>({filter : {search : '', department : 0}, setFilter : () => undefined})
+export const FilterContext = createContext<ISearchContext>({filter : {search : '', department : 0}, setFilter : () => {}})
 export default function SearchProvider ({children} : {children : ReactNode}) {
     const [filter, setFilter] = useState<IFilter>({search : '', department : 0});
     return (

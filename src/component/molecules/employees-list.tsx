@@ -34,8 +34,8 @@ export default function EmployeesList () {
   const {filter} = useContext(FilterContext);
   const filteredEmp = employees.filter(emp => {
     const machesSearch = emp.name.toLowerCase().includes(filter.search.toLowerCase()) || emp.email.toLowerCase().includes(filter.search.toLowerCase());
-    const matchesDepartment = emp.departmentId === 0 || filter.department === emp.departmentId;
-    return matchesDepartment || machesSearch;
+    const matchesDepartment = filter.department === 0 || filter.department === emp.departmentId;
+    return matchesDepartment && machesSearch;
   })
 
     return (
