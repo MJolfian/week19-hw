@@ -3,7 +3,7 @@ import ModalEmployeeAdd from "./modal-add-employee";
 import { useContext } from "react";
 import { activeModalContext } from "../../contexts/modal-department-provider";
 import ModalEmployeeDelete from "./modal-delete-employee";
-import { SearchContext } from "../../contexts/search-provider";
+import { FilterContext } from "../../contexts/search-provider";
 
 export default function EmployeesList () {
 
@@ -31,14 +31,16 @@ export default function EmployeesList () {
   }
 
   const {activeModal, setActiveModal} = useContext(activeModalContext)
-  const {search} = useContext(SearchContext);
+  const {filter} = useContext(FilterContext);
   const filteredEmp = employees.filter(emp => {
-    return 
+    const machesSearch = emp.name.toLowerCase().includes(filter.search.toLowerCase()) || emp.email.toLowerCase().includes(filter.search.toLowerCase());
+    const matchesDepartment = emp.departmentId === 0 || filter.department === emp.departmentId;
+    return matchesDepartment || machesSearch;
   })
 
     return (
         <section className="mt-10">
-            {employees.map(emp => <div key={emp.id} className="flex items-center bg-white border border-gray-300 mt-1 py-5 px-2 hover:border-gray-800 rounded-xl">
+            {filteredEmp.map(emp => <div key={emp.id} className="flex items-center bg-white border border-gray-300 mt-1 py-5 px-2 hover:border-gray-800 rounded-xl">
                     <p className="flex-2 font-semibold ml-1 tracking-wide">{emp.name}</p>
                     <span className="flex-3 text-sm">department: {specifyDepartmentName(emp.departmentId)}</span>
                     <span className="flex-3 text-sm">email: {(emp.email)}</span>

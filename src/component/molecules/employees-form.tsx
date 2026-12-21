@@ -14,13 +14,16 @@ export default function EmployeesForm () {
   ];
 
   const {register, formState : {errors}, watch} = useForm<TSearch>({resolver : zodResolver(searchSchema), mode : "onChange"}); 
-  const {filter, setFilter} = useContext(FilterContext)
+  const {filter, setFilter} = useContext(FilterContext);
+  
   useEffect(() => {
+    if (errors.search) return setFilter({...filter, search : ''})
     const debounceTimer = setTimeout(() => {
-      if (errors.search) setFilter({...filter, search : ''})
       setFilter({...filter, search : watch('search')})
+      console.log('run ', filter.search,' ',filter.search);
+      
     }, 600);
-    return clearTimeout(debounceTimer);
+    return () => clearTimeout(debounceTimer);
   },[watch('search')])
 
 
@@ -36,7 +39,7 @@ export default function EmployeesForm () {
 
           <div className="flex items-center gap-x-2 grow sm:flex-1">
             <label htmlFor="dep" className="text-sm font-medium text-gray-700">department:</label>
-          <select  id="dep"{...register('dapartment')} className="text-sm border border-gray-200 pl-2 py-1 rounded-sm w-full focus:border-black">
+          <select name="department" id="dep" value={filter.department} onChange={event => setFilter({...filter, department : Number(event.target.value)})} className="text-sm border border-gray-200 pl-2 py-1 rounded-sm w-full focus:border-black">
             <option value='0'>select department</option>
             {departments.map(item => {
               return <option key={item.id} value={item.id}>{item.name}</option>
