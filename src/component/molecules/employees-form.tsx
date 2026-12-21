@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { searchSchema, type TSearch } from "../../validation/employee-form-search-validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useContext, useEffect } from "react";
-import { SearchContext } from "../../contexts/search-provider";
+import { FilterContext } from "../../contexts/search-provider";
 
 
 export default function EmployeesForm () {
@@ -14,13 +14,14 @@ export default function EmployeesForm () {
   ];
 
   const {register, formState : {errors}, watch} = useForm<TSearch>({resolver : zodResolver(searchSchema), mode : "onChange"}); 
-  const {setSearch} = useContext(SearchContext)
+  const {filter, setFilter} = useContext(FilterContext)
   useEffect(() => {
     const debounceTimer = setTimeout(() => {
-      setSearch(watch('search'))
+      if (errors.search) setFilter({...filter, search : ''})
+      setFilter({...filter, search : watch('search')})
     }, 600);
     return clearTimeout(debounceTimer);
-  },[])
+  },[watch('search')])
 
 
     return (
@@ -35,8 +36,8 @@ export default function EmployeesForm () {
 
           <div className="flex items-center gap-x-2 grow sm:flex-1">
             <label htmlFor="dep" className="text-sm font-medium text-gray-700">department:</label>
-          <select name="departments" id="dep" className="text-sm border border-gray-200 pl-2 py-1 rounded-sm w-full focus:border-black">
-            <option value='all'>select department</option>
+          <select  id="dep"{...register('dapartment')} className="text-sm border border-gray-200 pl-2 py-1 rounded-sm w-full focus:border-black">
+            <option value='0'>select department</option>
             {departments.map(item => {
               return <option key={item.id} value={item.id}>{item.name}</option>
             })}

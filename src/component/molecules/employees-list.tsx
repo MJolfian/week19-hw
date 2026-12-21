@@ -3,6 +3,7 @@ import ModalEmployeeAdd from "./modal-add-employee";
 import { useContext } from "react";
 import { activeModalContext } from "../../contexts/modal-department-provider";
 import ModalEmployeeDelete from "./modal-delete-employee";
+import { SearchContext } from "../../contexts/search-provider";
 
 export default function EmployeesList () {
 
@@ -30,6 +31,10 @@ export default function EmployeesList () {
   }
 
   const {activeModal, setActiveModal} = useContext(activeModalContext)
+  const {search} = useContext(SearchContext);
+  const filteredEmp = employees.filter(emp => {
+    return 
+  })
 
     return (
         <section className="mt-10">

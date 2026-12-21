@@ -1,15 +1,19 @@
 import { createContext, useState, type ReactNode } from "react";
 
 interface ISearchContext {
-    search : string,
-    setSearch : React.Dispatch<React.SetStateAction<string>>
+    filter : IFilter,
+    setFilter : React.Dispatch<React.SetStateAction<IFilter>>
 }
-export const SearchContext = createContext<ISearchContext>({search : '', setSearch : () => undefined})
+interface IFilter {
+    search : string,
+    department : number
+}
+export const FilterContext = createContext<ISearchContext>({filter : {search : '', department : 0}, setFilter : () => undefined})
 export default function SearchProvider ({children} : {children : ReactNode}) {
-    const [search, setSearch] = useState<string>('');
+    const [filter, setFilter] = useState<IFilter>({search : '', department : 0});
     return (
-        <SearchContext.Provider value={{search, setSearch}}>
+        <FilterContext.Provider value={{filter, setFilter}}>
             {children}
-        </SearchContext.Provider>
+        </FilterContext.Provider>
     )
 }
