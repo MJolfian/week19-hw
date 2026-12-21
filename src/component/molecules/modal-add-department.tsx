@@ -5,7 +5,7 @@ import type { TModal } from "../../contexts/modal-department-provider.tsx";
 import type { Dispatch, SetStateAction } from "react";
 import type React from "react";
 import { useForm } from "react-hook-form";
-import { modalAddDepartmentValidationSchema, type TModalAddDepartmentFormValuesInput, type TModalAddDepartmentFormValuesOuput } from "../../validation/modal-add-validation.ts";
+import { modalAddDepartmentValidationSchema, type TModalAddDepartmentFormValues } from "../../validation/modal-add-validation.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 export interface IAddModal {
@@ -14,12 +14,14 @@ export interface IAddModal {
 
 const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
 
-  const {register, handleSubmit, formState : {errors}} = useForm<TModalAddDepartmentFormValuesInput,any,TModalAddDepartmentFormValuesOuput>({
+  const {register, handleSubmit, formState : {errors}} = useForm<TModalAddDepartmentFormValues>({
     resolver : zodResolver(modalAddDepartmentValidationSchema)
   });
 
-  function onSubmit (data : TModalAddDepartmentFormValuesOuput) {
-
+  function onSubmit (data : TModalAddDepartmentFormValues) {
+    console.log(data);
+    setActiveModal(null);
+    
   }
   
   return (
@@ -44,7 +46,7 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
         </div>
 
         {/* Input */}
-        <form className="mb-6" onSubmit={handleSubmit(onSubmit)}>
+        <form id="add-department-modal" className="mb-6" onSubmit={handleSubmit(onSubmit)}>
           <label className="mb-2 block text-sm font-medium text-gray-700">
             Department Name
           </label>
@@ -59,7 +61,7 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
 
         {/* Buttons */}
         <div className="flex gap-3">
-          <button className="grow rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 active:scale-95">
+          <button type="submit" form="add-department-modal" className="grow rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 active:scale-95">
             Add Department
           </button>
 

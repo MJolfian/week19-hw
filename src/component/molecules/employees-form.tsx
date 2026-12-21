@@ -1,3 +1,9 @@
+import { useForm } from "react-hook-form";
+import { searchSchema, type TSearch } from "../../validation/employee-form-search-validation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useContext, useEffect } from "react";
+import { SearchContext } from "../../contexts/search-provider";
+
 
 export default function EmployeesForm () {
 
@@ -7,15 +13,27 @@ export default function EmployeesForm () {
     { id: 3, name: "Finance" },
   ];
 
-  
+  const {register, formState : {errors}, watch} = useForm<TSearch>({resolver : zodResolver(searchSchema), mode : "onChange"}); 
+  const {setSearch} = useContext(SearchContext)
+  useEffect(() => {
+    const debounceTimer = setTimeout(() => {
+      setSearch(watch('search'))
+    }, 600);
+    return clearTimeout(debounceTimer);
+  },[])
+
+
     return (
-        <section className="flex flex-wrap items-center gap-y-3 gap-x-5 mt-8">
-          <div className="flex items-center gap-x-2 grow">
+        <section className="flex flex-wrap items-baseline gap-y-3 gap-x-5 mt-8">
+          <div className="flex items-baseline gap-x-2 grow sm:flex-1 min-h-11.5">
             <label htmlFor="search" className="text-sm font-medium text-gray-700">search</label>
-            <input type="text" id='search' className="outline-none border border-gray-200 focus:border-black rounded-sm pl-2 py-1 text-sm w-full" placeholder="search name or email..."/>
+            <div className="grow">
+              <input type="text" id='search' {...register('search')} className="outline-none border border-gray-200 focus:border-black rounded-sm pl-2 py-1 text-sm w-full" placeholder="search name or email..."/>
+            {errors.search && <p className="text-xs text-red-500 ml-1">{errors.search.message}</p>}
+            </div>
           </div>
 
-          <div className="flex items-center gap-x-2 grow">
+          <div className="flex items-center gap-x-2 grow sm:flex-1">
             <label htmlFor="dep" className="text-sm font-medium text-gray-700">department:</label>
           <select name="departments" id="dep" className="text-sm border border-gray-200 pl-2 py-1 rounded-sm w-full focus:border-black">
             <option value='all'>select department</option>

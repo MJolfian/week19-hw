@@ -4,18 +4,17 @@ import { FaUserPlus } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import { activeModalContext } from "../../contexts/modal-department-provider";
 import { useForm } from "react-hook-form";
-import { modalAddEmployeeValidationSchema, type TEmployeeInput, type TEmployeeOutput, type TModalAddEmployeeFormValues } from "../../validation/modal-add-validation";
+import { modalAddEmployeeValidationSchema, type TEmployeeInput, type TEmployeeOutput } from "../../validation/modal-add-validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 
 const ModalEmployeeAdd = () => {
   
 
-
-
 const {register, handleSubmit, formState: { errors }} = useForm<TEmployeeInput, any, TEmployeeOutput>({
     resolver: zodResolver(modalAddEmployeeValidationSchema),
-    // mode : "onTouched"
+    // mode : "onTouched",
+    // reValidateMode: 'onChange' // by default is onChange
 });
   const {setActiveModal} = useContext(activeModalContext);
 

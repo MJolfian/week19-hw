@@ -4,6 +4,7 @@ import PlusBtn from "../atoms/plusebtn";
 import DepartmentsList from "../molecules/departmentslist";
 import { activeModalContext } from "../../contexts/modal-department-provider";
 import Employees from "../organisms/employees";
+import SearchProvider from "../../contexts/search-provider";
 
 const Main = () => {
     const {setActiveModal} = useContext(activeModalContext)
@@ -20,7 +21,9 @@ const Main = () => {
                 <h1 className="text-xl font-semibold">{activeTab === 'departments' ? 'Departments List' : 'Employees List'}</h1>
                 <PlusBtn onClick={handleClick}/>
             </section>
+            <SearchProvider>
             {activeTab === 'departments' ? <DepartmentsList/> : <Employees/>}
+            </SearchProvider>
         </main>
     )
 }
