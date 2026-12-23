@@ -15,9 +15,9 @@ interface IDataState {
     employees : IEmployee[]
 }
 type TAction =
-| {type : addD, payload : IDepartment}
-| {type : editeD, payload : }
-| {type : deleteD, payload : number}
-| {type : addE, payload : IEmployee}
-| {type : editeE, payload : }
-| {type : deleteE, payload : number}
+| {type : 'addD', payload : Omit<IDepartment, 'id'>}
+| {type : 'editD', payload : IDepartment}
+| {type : 'deleteD', payload : number}
+| {type : 'addE', payload : Omit<IEmployee, 'id'>}
+| {type : 'editE', payload : IEmployee}
+| {type : 'deleteE', payload : number}

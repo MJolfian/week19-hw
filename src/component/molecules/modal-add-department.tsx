@@ -2,11 +2,12 @@
 import { FaBuilding } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import type { TModal } from "../../contexts/modal-department-provider.tsx";
-import type { Dispatch, SetStateAction } from "react";
+import { useContext, type Dispatch, type SetStateAction } from "react";
 import type React from "react";
 import { useForm } from "react-hook-form";
 import { modalAddDepartmentValidationSchema, type TModalAddDepartmentFormValues } from "../../validation/modal-add-validation.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { DataContext } from "../../contexts/data-provider.tsx";
 
 export interface IAddModal {
   setActiveModal : Dispatch<SetStateAction<TModal>>
@@ -17,9 +18,11 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
   const {register, handleSubmit, formState : {errors}} = useForm<TModalAddDepartmentFormValues>({
     resolver : zodResolver(modalAddDepartmentValidationSchema)
   });
+  const {dispatch} = useContext(DataContext)
 
   function onSubmit (data : TModalAddDepartmentFormValues) {
     console.log(data);
+    dispatch({type : "addD", payload : data.name})
     setActiveModal(null);
     
   }
