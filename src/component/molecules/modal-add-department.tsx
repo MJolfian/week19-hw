@@ -23,12 +23,12 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
   function onSubmit (data : TModalAddDepartmentFormValues) {
     console.log(data);
     dispatch({type : "addD", payload : data.name})
-    setActiveModal(null);
+    setActiveModal({type : null, selectedId : null});
     
   }
   
   return (
-    <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal(null)}>
+    <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal({type : null, selectedId : null})}>
       <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl" onClick={event => event.stopPropagation()}>
 
         {/* Header */}
@@ -44,7 +44,7 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
           </div>
 
           <button className="rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700">
-            <IoClose className="text-2xl" onClick={() => setActiveModal(null)}/>
+            <IoClose className="text-2xl" onClick={() => setActiveModal({type : null, selectedId : null})}/>
           </button>
         </div>
 
@@ -68,7 +68,7 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
             Add Department
           </button>
 
-          <button className="grow rounded-lg border border-gray-300 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 active:scale-95" onClick={() => setActiveModal(null)}>
+          <button className="grow rounded-lg border border-gray-300 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 active:scale-95" onClick={() => setActiveModal({type : null, selectedId : null})}>
             Cancel
           </button>
         </div>
