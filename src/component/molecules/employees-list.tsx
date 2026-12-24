@@ -4,15 +4,9 @@ import { useContext } from "react";
 import { activeModalContext } from "../../contexts/modal-department-provider";
 import ModalEmployeeDelete from "./modal-delete-employee";
 import { FilterContext } from "../../contexts/search-provider";
+import { DataContext } from "../../contexts/data-provider";
 
 export default function EmployeesList () {
-
-    const employees: IEmployee[] = [
-    { id: 1, name: "Ali", email: "ali@gmail.com", departmentId: 1 },
-    { id: 2, name: "Reza", email: "reza@gmail.com", departmentId: 2 },
-    { id: 3, name: "Sara", email: "sara@gmail.com", departmentId: 1 },
-    { id: 4, name: "Amir", email: "amir@gmail.com", departmentId: 3 },
-  ];
 
   function specifyDepartmentName (id : number) {
     switch (id) {
@@ -30,9 +24,10 @@ export default function EmployeesList () {
     }
   }
 
+  const {state} = useContext(DataContext)
   const {activeModal, setActiveModal} = useContext(activeModalContext)
   const {filter} = useContext(FilterContext);
-  const filteredEmp = employees.filter(emp => {
+  const filteredEmp = state.employees.filter(emp => {
     const machesSearch = emp.name.toLowerCase().includes(filter.search.toLowerCase()) || emp.email.toLowerCase().includes(filter.search.toLowerCase());
     const matchesDepartment = filter.department === 0 || filter.department === emp.departmentId;
     return matchesDepartment && machesSearch;
@@ -44,12 +39,12 @@ export default function EmployeesList () {
                     <p className="flex-2 font-semibold ml-1 tracking-wide">{emp.name}</p>
                     <span className="flex-3 text-sm">department: {specifyDepartmentName(emp.departmentId)}</span>
                     <span className="flex-3 text-sm">email: {(emp.email)}</span>
-                    <FaEdit className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal("editE")}/>
-                    <FaRegTrashAlt className="text-xl cursor-pointer mr-1" onClick={() => setActiveModal("deleteE")}/>
+                    <FaEdit className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal({type : "editE", selectedId : emp.id})}/>
+                    <FaRegTrashAlt className="text-xl cursor-pointer mr-1" onClick={() => setActiveModal({type : "deleteE", selectedId : emp.id})}/>
                 </div>
             )}
-            {(activeModal === 'addE' || activeModal === 'editE') && <ModalEmployeeAdd/>}
-            {(activeModal === 'deleteE') && <ModalEmployeeDelete setActiveModal={setActiveModal}/>}
+            {(activeModal.type === 'addE' || activeModal.type === 'editE') && <ModalEmployeeAdd/>}
+            {(activeModal.type === 'deleteE') && <ModalEmployeeDelete setActiveModal={setActiveModal} activeModal={activeModal}/>}
         </section>
     )
 }

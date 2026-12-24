@@ -6,6 +6,7 @@ import { activeModalContext } from "../../contexts/modal-department-provider";
 import { useForm } from "react-hook-form";
 import { modalAddEmployeeValidationSchema, type TEmployeeInput, type TEmployeeOutput } from "../../validation/modal-add-validation";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { DataContext } from "../../contexts/data-provider";
 
 
 const ModalEmployeeAdd = () => {
@@ -17,19 +18,20 @@ const {register, handleSubmit, formState: { errors }} = useForm<TEmployeeInput, 
     // reValidateMode: 'onChange' // by default is onChange
 });
   const {setActiveModal} = useContext(activeModalContext);
+  const {state, dispatch} = useContext(DataContext);
 
   
   function onSubmit (data : TEmployeeOutput) {
     console.log('submitted');
-    
-    console.log(data.department , typeof data.department);
+    dispatch({type : 'addE', payload : data})
+    console.log(data.departmentId , typeof data.departmentId);
     
   }
 
   console.log(errors);
   
   return (
-    <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal(null)}>
+    <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal({type : null, selectedId : null})}>
       <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl" onClick={event => event.stopPropagation()}>
 
         {/* Header */}
@@ -44,7 +46,7 @@ const {register, handleSubmit, formState: { errors }} = useForm<TEmployeeInput, 
             </h4>
           </div>
 
-          <button className="rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700" onClick={() => setActiveModal(null)}>
+          <button className="rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700" onClick={() => setActiveModal({type : null, selectedId : null})}>
             <IoClose className="text-2xl" />
           </button>
         </div>
@@ -85,19 +87,17 @@ const {register, handleSubmit, formState: { errors }} = useForm<TEmployeeInput, 
               Department
             </label>
 
-            <select {...register('department')}
+            <select {...register('departmentId')}
               defaultValue=""
               className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-600 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               // required
             >
-              <option value="">
-                Select a department
-              </option>
-              <option value="1">Health & Safety</option>
-              <option value="2">IT</option>
-              <option value="3">Finance</option>
+              <option value='0'>all department</option>
+              {state.departments.map(item => {
+              return <option key={item.id} value={item.id}>{item.name}</option>
+            })}
             </select>
-            {errors.department && <p className="text-xs text-red-500 ml-1">{errors.department.message}</p>}
+            {errors.departmentId && <p className="text-xs text-red-500 ml-1">{errors.departmentId.message}</p>}
           </div>
 
         </form>
@@ -108,7 +108,7 @@ const {register, handleSubmit, formState: { errors }} = useForm<TEmployeeInput, 
             Add Employee
           </button>
 
-          <button className="grow rounded-lg border border-gray-300 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 active:scale-95" onClick={() => setActiveModal(null)}>
+          <button className="grow rounded-lg border border-gray-300 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 active:scale-95" onClick={() => setActiveModal({type : null, selectedId : null})}>
             Cancel
           </button>
         </div>

@@ -17,7 +17,7 @@ interface IDataState {
 type TAction =
 | {type : 'addD', payload : Omit<IDepartment, 'id'>}
 | {type : 'editD', payload : IDepartment}
-| {type : 'deleteD', payload : number}
+| {type : 'deleteD', payload : number | null}  // is null nessessary for here???
 | {type : 'addE', payload : Omit<IEmployee, 'id'>}
 | {type : 'editE', payload : IEmployee}
 | {type : 'deleteE', payload : number}

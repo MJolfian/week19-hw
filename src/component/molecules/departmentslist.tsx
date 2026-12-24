@@ -4,28 +4,15 @@ import { FaChevronDown } from "react-icons/fa6";
 import ModalDepartmentDelete from "./modal-delete-department";
 import ModalDepartmentAdd from "./modal-add-department";
 import { activeModalContext } from "../../contexts/modal-department-provider";
+import { DataContext } from "../../contexts/data-provider";
 
 
 
 export default function DepartmentsList () {
 
     const [selectedDepartmentId, setSelectedDepartmentId] = useState<number[]>([]);
-    const {activeModal, setActiveModal} = useContext(activeModalContext)
-    
-
-
-    const departments: IDepartment[] = [
-    { id: 1, name: "Health & Safety" },
-    { id: 2, name: "IT" },
-    { id: 3, name: "Finance" },
-  ];
-
-  const employees: IEmployee[] = [
-    { id: 1, name: "Ali", email: "ali@gmail.com", departmentId: 1 },
-    { id: 2, name: "Reza", email: "reza@gmail.com", departmentId: 2 },
-    { id: 3, name: "Sara", email: "sara@gmail.com", departmentId: 1 },
-    { id: 4, name: "Amir", email: "amir@gmail.com", departmentId: 3 },
-  ];
+    const {activeModal, setActiveModal} = useContext(activeModalContext);
+    const {state} = useContext(DataContext)
 
   function specifyDepartmentName (id : number) {
     switch (id) {
@@ -59,33 +46,33 @@ export default function DepartmentsList () {
     return (
     <>
         {
-            departments.map(item => (
+            state.departments.map(item => (
                 <section className="pt-5">
             <div key={item.id} className="flex items-center tracking-wide border border-gray-300 mt-1 py-5 px-2 hover:shadow-xl rounded-xl" onClick={() => specifySelectedDepartmentId(item.id)}>
                 <p className="flex-1 font-semibold">{item.name}</p>
-                <span className="text-sm flex-1">Employee Count: {employees.filter(emp => emp.departmentId === item.id).length}</span>
-                <FaEdit className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal('editD')}/>
-                <FaRegTrashAlt className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal('deleteD')}/>
+                <span className="text-sm flex-1">Employee Count: {state.employees.filter(emp => emp.departmentId === item.id).length}</span>
+                <FaEdit className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal({type : 'editD', selectedId : item.id})}/>
+                <FaRegTrashAlt className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal({type : 'deleteD', selectedId : item.id})}/>
                 <FaChevronDown className={`transition-transform duration-300 ${selectedDepartmentId.includes(item.id) ? "rotate-180" : ""}` }/>
             </div>
             <div className={`${selectedDepartmentId.includes(item.id) ? 'block' : 'hidden'} w-9/10 mx-auto bg-cyan-800 px-2 pb-2 pt-4`}>
                 {
-                employees
+                state.employees
                     .filter(emp => emp.departmentId === item.id)
                     .map(emp => <div key={emp.id} className="flex items-center bg-white border border-gray-300 mt-1 py-5 px-2 hover:border-gray-800 rounded-xl">
                     <p className="flex-2 font-semibold ml-1 tracking-wide">{emp.name}</p>
                     <span className="flex-3 text-sm">department: {specifyDepartmentName(emp.departmentId)}</span>
                     <span className="flex-3 text-sm">email: {(emp.email)}</span>
-                    <FaEdit className="text-xl cursor-pointer mr-2"/>
-                    <FaRegTrashAlt className="text-xl cursor-pointer mr-1"/>
+                    <FaEdit className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal({type : "editE", selectedId : emp.id})}/>
+                    <FaRegTrashAlt className="text-xl cursor-pointer mr-1" onClick={() => setActiveModal({type : "deleteE", selectedId : emp.id})}/>
                 </div>)
                 }
             </div>
         </section>
             ))
         }
-        {activeModal === 'deleteD' && <ModalDepartmentDelete setActiveModal={setActiveModal}/>}
-        {(activeModal === 'addD' || activeModal === 'editD') && <ModalDepartmentAdd setActiveModal={setActiveModal}/>}
+        {activeModal.type === 'deleteD' && <ModalDepartmentDelete setActiveModal={setActiveModal}/>}
+        {(activeModal.type === 'addD' || activeModal.type === 'editD') && <ModalDepartmentAdd setActiveModal={setActiveModal}/>}
     </>
     )
 }

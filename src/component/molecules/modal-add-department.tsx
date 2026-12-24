@@ -22,7 +22,7 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
 
   function onSubmit (data : TModalAddDepartmentFormValues) {
     console.log(data);
-    dispatch({type : "addD", payload : data.name})
+    dispatch({type : "addD", payload : data})
     setActiveModal({type : null, selectedId : null});
     
   }

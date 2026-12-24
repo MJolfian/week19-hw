@@ -11,8 +11,8 @@ const Main = () => {
     const {activeTab} = useContext(TabNameContext)
 
     function handleClick () {
-        if (activeTab === "departments") setActiveModal('addD')
-            else setActiveModal('addE')
+        if (activeTab === "departments") setActiveModal({type : 'addD', selectedId : null})
+            else setActiveModal({type : 'addE', selectedId : null})
     }
     
     return (

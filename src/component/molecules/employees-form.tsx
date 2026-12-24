@@ -3,18 +3,14 @@ import { searchSchema, type TSearch } from "../../validation/employee-form-searc
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useContext, useEffect } from "react";
 import { FilterContext } from "../../contexts/search-provider";
+import { DataContext } from "../../contexts/data-provider";
 
 
 export default function EmployeesForm () {
 
-     const departments: IDepartment[] = [
-    { id: 1, name: "Health & Safety" },
-    { id: 2, name: "IT" },
-    { id: 3, name: "Finance" },
-  ];
-
   const {register, formState : {errors}, watch} = useForm<TSearch>({resolver : zodResolver(searchSchema), mode : "onChange"}); 
   const {filter, setFilter} = useContext(FilterContext);
+  const {state} = useContext(DataContext);
 
   const searchValue = watch('search')
   useEffect(() => {
@@ -45,7 +41,7 @@ export default function EmployeesForm () {
             <label htmlFor="dep" className="text-sm font-medium text-gray-700">department:</label>
           <select name="department" id="dep" value={filter.department} onChange={event => setFilter(prev => ({...prev, department : Number(event.target.value)}))} className="text-sm border border-gray-200 pl-2 py-1 rounded-sm w-full focus:border-black">
             <option value='0'>select department</option>
-            {departments.map(item => {
+            {state.departments.map(item => {
               return <option key={item.id} value={item.id}>{item.name}</option>
             })}
           </select>

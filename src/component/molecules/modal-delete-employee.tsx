@@ -2,16 +2,21 @@
 import type React from "react";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { IoWarningOutline } from "react-icons/io5";
-import type { TModal } from "../../contexts/modal-department-provider.tsx";
-import type { Dispatch, SetStateAction } from "react";
+import { type TModal } from "../../contexts/modal-department-provider.tsx";
+import { useContext, type Dispatch, type SetStateAction } from "react";
+import { DataContext } from "../../contexts/data-provider.tsx";
 
 export interface IDeleteModal {
+  activeModal : TModal,
   setActiveModal : Dispatch<SetStateAction<TModal>>
 }
 
-const ModalEmployeeDelete : React.FC<IDeleteModal> = ({setActiveModal}) => {
+const ModalEmployeeDelete : React.FC<IDeleteModal> = ({activeModal, setActiveModal}) => {
+
+  const {dispatch} = useContext(DataContext);
+
   return (
-    <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal(null)}>
+    <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal({type : null, selectedId : null})}>
       <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl" onClick={(event) => event.stopPropagation()}>
 
         {/* Icon */}
@@ -35,11 +40,11 @@ const ModalEmployeeDelete : React.FC<IDeleteModal> = ({setActiveModal}) => {
         {/* Buttons */}
         <div className="flex gap-3">
           <button className="flex grow items-center justify-center gap-2 rounded-lg bg-red-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 active:scale-95 cursor-pointer">
-            <FaRegTrashAlt />
+            <FaRegTrashAlt onClick={() => dispatch({type : 'deleteE', payload : activeModal.selectedId ?? 0})}/>
             Delete
           </button>
 
-          <button className="grow rounded-lg border border-gray-300 bg-white py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 active:scale-95 cursor-pointer" onClick={() => setActiveModal(null)}>
+          <button className="grow rounded-lg border border-gray-300 bg-white py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 active:scale-95 cursor-pointer" onClick={() => setActiveModal({type : null, selectedId : null})}>
             Cancel
           </button>
         </div>
