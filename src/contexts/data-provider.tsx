@@ -5,7 +5,7 @@ interface IDataContext {
     dispatch : React.ActionDispatch<[action: TAction]>,
     state : IDataState
 }
-const initialState = {departments : [], employees : []};
+const initialState : IDataState = {departments : [], employees : []};
 export const DataContext = createContext<IDataContext>({dispatch : () => {}, state : initialState})
 const DataProvider = ({children} : {children : ReactNode}) => {
     const [state, dispatch] = useReducer(reducer, initialState)

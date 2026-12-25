@@ -15,7 +15,8 @@ export type TEmployeeOutput = z.output<typeof modalAddEmployeeValidationSchema>;
 
 // add department modal
 export const modalAddDepartmentValidationSchema = z.object({
-    name : modalAddEmployeeValidationSchema.shape.name
+    // name : modalAddEmployeeValidationSchema.shape.name // this mean validate just like name field in modalAddEmployeeValidationSchema
+    name : z.string().trim().min(1, 'Please enter the employee name (Required)').min(2, 'Name must be at least 5 characters')
 })
 
 // export type TModalAddDepartmentFormValuesInput = z.input<typeof modalAddEmployeeValidationSchema>;

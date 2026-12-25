@@ -1,10 +1,8 @@
-import { useRef } from "react";
 
 const nextId = (item : {id : number}[]) => Math.max(0, ...item.map(d => d.id)) + 1
 
 const reducer = (state : IDataState, action : TAction) => {
-    const id = useRef(0);
-    id.current = id.current + 1;
+
     switch (action.type) {
         case 'addD' :
             return {...state, departments : [...state.departments, {name : action.payload.name, id : nextId(state.departments)}]}

@@ -47,12 +47,18 @@ export default function DepartmentsList () {
     <>
         {
             state.departments.map(item => (
-                <section className="pt-5">
-            <div key={item.id} className="flex items-center tracking-wide border border-gray-300 mt-1 py-5 px-2 hover:shadow-xl rounded-xl" onClick={() => specifySelectedDepartmentId(item.id)}>
+                <section key={item.id} className="pt-5">
+            <div className="flex items-center tracking-wide border border-gray-300 mt-1 py-5 px-2 hover:shadow-xl rounded-xl" onClick={() => specifySelectedDepartmentId(item.id)}>
                 <p className="flex-1 font-semibold">{item.name}</p>
                 <span className="text-sm flex-1">Employee Count: {state.employees.filter(emp => emp.departmentId === item.id).length}</span>
-                <FaEdit className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal({type : 'editD', selectedId : item.id})}/>
-                <FaRegTrashAlt className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal({type : 'deleteD', selectedId : item.id})}/>
+                <FaEdit className="text-xl cursor-pointer mr-2" onClick={event => {
+                    event.stopPropagation();
+                    setActiveModal({type : 'editD', selectedId : item.id})}
+                }/>
+                <FaRegTrashAlt className="text-xl cursor-pointer mr-2" onClick={event => {
+                    event.stopPropagation();
+                    setActiveModal({type : 'deleteD', selectedId : item.id})}
+                }/>
                 <FaChevronDown className={`transition-transform duration-300 ${selectedDepartmentId.includes(item.id) ? "rotate-180" : ""}` }/>
             </div>
             <div className={`${selectedDepartmentId.includes(item.id) ? 'block' : 'hidden'} w-9/10 mx-auto bg-cyan-800 px-2 pb-2 pt-4`}>
