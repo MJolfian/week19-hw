@@ -67,7 +67,7 @@ export default function DepartmentsList () {
                     .filter(emp => emp.departmentId === item.id)
                     .map(emp => <div key={emp.id} className="flex items-center bg-white border border-gray-300 mt-1 py-5 px-2 hover:border-gray-800 rounded-xl">
                     <p className="flex-2 font-semibold ml-1 tracking-wide">{emp.name}</p>
-                    <span className="flex-3 text-sm">department: {specifyDepartmentName(emp.departmentId)}</span>
+                    <span className="flex-3 text-sm">department: {state.departments.find(dep => dep.id === emp.departmentId)?.name ?? 'Unknown'}</span>
                     <span className="flex-3 text-sm">email: {(emp.email)}</span>
                     <FaEdit className="text-xl cursor-pointer mr-2" onClick={() => setActiveModal({type : "editE", selectedId : emp.id})}/>
                     <FaRegTrashAlt className="text-xl cursor-pointer mr-1" onClick={() => setActiveModal({type : "deleteE", selectedId : emp.id})}/>

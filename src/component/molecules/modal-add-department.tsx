@@ -25,7 +25,7 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or
   function onSubmit (data : TModalAddDepartmentFormValues) {
     console.log(data);
     if (activeModalProps.activeModal.type === 'editD') {
-      if (!activeModalProps.activeModal.selectedId) return;
+      if (activeModalProps.activeModal.selectedId === null) return;
       dispatch({type : "editD", payload : {name : data.name, id : activeModalProps.activeModal.selectedId}})
       activeModalProps.setActiveModal({type : null, selectedId : null});
     } else {
@@ -37,9 +37,9 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or
 
   useEffect(() => {
     if (activeModalProps.activeModal.type === 'editD') {
-      reset({name : state.departments.find(item => item.id === activeModalProps.activeModal.selectedId)?.name});
+      reset({name : state.departments.find(item => item.id === activeModalProps.activeModal.selectedId)?.name ?? ''});
     }
-  },[activeModalProps.activeModal])
+  },[activeModalProps.activeModal.type, activeModalProps.activeModal.selectedId, state.departments, reset])
   
   return (
     <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => activeModalProps.setActiveModal({type : null, selectedId : null})}>
@@ -57,8 +57,8 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or
             </h4>
           </div>
 
-          <button className="rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700">
-            <IoClose className="text-2xl" onClick={() => activeModalProps.setActiveModal({type : null, selectedId : null})}/>
+          <button className="rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700" onClick={() => activeModalProps.setActiveModal({type : null, selectedId : null})}>
+            <IoClose className="text-2xl"/>
           </button>
         </div>
 

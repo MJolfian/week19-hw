@@ -1,5 +1,5 @@
 
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { FaUserPlus } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import { activeModalContext } from "../../contexts/modal-department-provider";
@@ -12,19 +12,34 @@ import { DataContext } from "../../contexts/data-provider";
 const ModalEmployeeAdd = () => {
   
 
-const {register, handleSubmit, formState: { errors }} = useForm<TEmployeeInput, any, TEmployeeOutput>({
+const {register, handleSubmit, formState: { errors }, reset} = useForm<TEmployeeInput, any, TEmployeeOutput>({
     resolver: zodResolver(modalAddEmployeeValidationSchema),
     // mode : "onTouched",
     // reValidateMode: 'onChange' // by default is onChange
 });
-  const {setActiveModal} = useContext(activeModalContext);
+  const {activeModal, setActiveModal} = useContext(activeModalContext);
   const {state, dispatch} = useContext(DataContext);
+
+  useEffect(() => {
+    if (activeModal.type === 'editE') {
+      const selectedEmpForEdit = state.employees.find(emp => emp.id === activeModal.selectedId);
+      if (selectedEmpForEdit) {
+        reset({name : selectedEmpForEdit?.name, email : selectedEmpForEdit?.email, departmentId : String(selectedEmpForEdit?.departmentId)})
+      }
+    }
+  },[activeModal.selectedId, activeModal.type, state.employees, reset])
 
   
   function onSubmit (data : TEmployeeOutput) {
     // console.log('submitted');
-    dispatch({type : 'addE', payload : data})
-    setActiveModal({type : null, selectedId : null})
+    if (activeModal.type === 'editE') {
+      if (activeModal.selectedId === null) return;
+      dispatch({type : 'editE', payload : {...data, id : activeModal.selectedId}})
+      setActiveModal({type : null, selectedId : null})
+    } else {
+      dispatch({type : 'addE', payload : data})
+      setActiveModal({type : null, selectedId : null})
+    }
     // console.log(data.departmentId , typeof data.departmentId);
     
   }
@@ -43,7 +58,7 @@ const {register, handleSubmit, formState: { errors }} = useForm<TEmployeeInput, 
             </div>
 
             <h4 className="text-lg font-bold text-gray-800">
-              Add Employee
+              {activeModal.type === 'editE' ? 'Edit Employee' : 'Add Employee'}
             </h4>
           </div>
 
@@ -93,7 +108,7 @@ const {register, handleSubmit, formState: { errors }} = useForm<TEmployeeInput, 
               className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-600 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               // required
             >
-              <option value=''>all department</option>
+              <option value=''>select department</option>
               {state.departments.map(item => {
               return <option key={item.id} value={item.id}>{item.name}</option>
             })}
@@ -106,7 +121,7 @@ const {register, handleSubmit, formState: { errors }} = useForm<TEmployeeInput, 
         {/* Buttons */}
         <div className="flex gap-3">
           <button type="submit" form="modal-add-employee-form" className="grow rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 active:scale-95">  {/*some attr: formNoValidate*/}
-            Add Employee
+            {activeModal.type === 'editE' ? 'Edit Employee' : 'Add Employee'}
           </button>
 
           <button className="grow rounded-lg border border-gray-300 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 active:scale-95" onClick={() => setActiveModal({type : null, selectedId : null})}>
