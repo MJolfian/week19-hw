@@ -1,7 +1,7 @@
 import { createContext, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 
 
-interface IActiveModalContext {
+export interface IActiveModalContext {
     activeModal : TModal,
     setActiveModal : Dispatch<SetStateAction<TModal>>
 }

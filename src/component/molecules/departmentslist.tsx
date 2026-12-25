@@ -78,7 +78,7 @@ export default function DepartmentsList () {
             ))
         }
         {activeModal.type === 'deleteD' && <ModalDepartmentDelete setActiveModal={setActiveModal}/>}
-        {(activeModal.type === 'addD' || activeModal.type === 'editD') && <ModalDepartmentAdd setActiveModal={setActiveModal}/>}
+        {(activeModal.type === 'addD' || activeModal.type === 'editD') && <ModalDepartmentAdd activeModalProps={{activeModal : activeModal, setActiveModal : setActiveModal}}/>}
     </>
     )
 }

@@ -1,8 +1,8 @@
 
 import { FaBuilding } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
-import type { TModal } from "../../contexts/modal-department-provider.tsx";
-import { useContext, type Dispatch, type SetStateAction } from "react";
+import type { IActiveModalContext, TModal } from "../../contexts/modal-department-provider.tsx";
+import { useContext, useEffect, type Dispatch, type SetStateAction } from "react";
 import type React from "react";
 import { useForm } from "react-hook-form";
 import { modalAddDepartmentValidationSchema, type TModalAddDepartmentFormValues } from "../../validation/modal-add-validation.ts";
@@ -10,25 +10,39 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { DataContext } from "../../contexts/data-provider.tsx";
 
 export interface IAddModal {
-  setActiveModal : Dispatch<SetStateAction<TModal>>
+  // setActiveModal : Dispatch<SetStateAction<TModal>>,
+  activeModalProps : IActiveModalContext
 }
 
-const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
+const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or: ({ activeModalProps: { setActiveModal, activeModal } })
+  // const { setActiveModal, activeModal } = props.activeModalProps;
 
-  const {register, handleSubmit, formState : {errors}} = useForm<TModalAddDepartmentFormValues>({
+  const {register, handleSubmit, formState : {errors}, reset} = useForm<TModalAddDepartmentFormValues>({
     resolver : zodResolver(modalAddDepartmentValidationSchema)
   });
-  const {dispatch} = useContext(DataContext)
+  const {state, dispatch} = useContext(DataContext)
 
   function onSubmit (data : TModalAddDepartmentFormValues) {
     console.log(data);
-    dispatch({type : "addD", payload : data})
-    setActiveModal({type : null, selectedId : null});
+    if (activeModalProps.activeModal.type === 'editD') {
+      if (!activeModalProps.activeModal.selectedId) return;
+      dispatch({type : "editD", payload : {name : data.name, id : activeModalProps.activeModal.selectedId}})
+      activeModalProps.setActiveModal({type : null, selectedId : null});
+    } else {
+      dispatch({type : "addD", payload : data})
+      activeModalProps.setActiveModal({type : null, selectedId : null});
+    }
     
   }
+
+  useEffect(() => {
+    if (activeModalProps.activeModal.type === 'editD') {
+      reset({name : state.departments.find(item => item.id === activeModalProps.activeModal.selectedId)?.name});
+    }
+  },[activeModalProps.activeModal])
   
   return (
-    <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal({type : null, selectedId : null})}>
+    <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => activeModalProps.setActiveModal({type : null, selectedId : null})}>
       <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl" onClick={event => event.stopPropagation()}>
 
         {/* Header */}
@@ -39,12 +53,12 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
             </div>
 
             <h4 className="text-lg font-bold text-gray-800">
-              Add Department
+              {activeModalProps.activeModal.type === 'editD' ? 'Edit Department' : 'Add Department'}
             </h4>
           </div>
 
           <button className="rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700">
-            <IoClose className="text-2xl" onClick={() => setActiveModal({type : null, selectedId : null})}/>
+            <IoClose className="text-2xl" onClick={() => activeModalProps.setActiveModal({type : null, selectedId : null})}/>
           </button>
         </div>
 
@@ -65,10 +79,10 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({setActiveModal}) => {
         {/* Buttons */}
         <div className="flex gap-3">
           <button type="submit" form="add-department-modal" className="grow rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 active:scale-95">
-            Add Department
+            {activeModalProps.activeModal.type === 'editD' ? 'Edit Department' : 'Add Department'}
           </button>
 
-          <button className="grow rounded-lg border border-gray-300 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 active:scale-95" onClick={() => setActiveModal({type : null, selectedId : null})}>
+          <button className="grow rounded-lg border border-gray-300 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 active:scale-95" onClick={() => activeModalProps.setActiveModal({type : null, selectedId : null})}>
             Cancel
           </button>
         </div>

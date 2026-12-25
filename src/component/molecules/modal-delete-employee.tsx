@@ -39,8 +39,12 @@ const ModalEmployeeDelete : React.FC<IDeleteModal> = ({activeModal, setActiveMod
 
         {/* Buttons */}
         <div className="flex gap-3">
-          <button className="flex grow items-center justify-center gap-2 rounded-lg bg-red-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 active:scale-95 cursor-pointer">
-            <FaRegTrashAlt onClick={() => dispatch({type : 'deleteE', payload : activeModal.selectedId ?? 0})}/>
+          <button className="flex grow items-center justify-center gap-2 rounded-lg bg-red-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 active:scale-95 cursor-pointer" onClick={() => {
+            if (activeModal.selectedId === null) return;
+            dispatch({type : 'deleteE', payload : activeModal.selectedId});
+            setActiveModal({type : null, selectedId : null})
+          }}>
+            <FaRegTrashAlt/>
             Delete
           </button>
 
