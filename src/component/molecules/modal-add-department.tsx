@@ -1,8 +1,8 @@
 
 import { FaBuilding } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
-import type { IActiveModalContext, TModal } from "../../contexts/modal-department-provider.tsx";
-import { useContext, useEffect, type Dispatch, type SetStateAction } from "react";
+import type { IActiveModalContext } from "../../contexts/modal-department-provider.tsx";
+import { useContext, useEffect } from "react";
 import type React from "react";
 import { useForm } from "react-hook-form";
 import { modalAddDepartmentValidationSchema, type TModalAddDepartmentFormValues } from "../../validation/modal-add-validation.ts";
@@ -31,6 +31,7 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or
       dispatch({type : "addD", payload : data})
     }
     activeModalProps.setActiveModal({type : null, selectedId : null});
+    localStorage.setItem('emoloyees', stringify(state.employees))
     
   }
 
