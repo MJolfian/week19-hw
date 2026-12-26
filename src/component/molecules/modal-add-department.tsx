@@ -31,8 +31,6 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or
       dispatch({type : "addD", payload : data})
     }
     activeModalProps.setActiveModal({type : null, selectedId : null});
-    localStorage.setItem('emoloyees', stringify(state.employees))
-    
   }
 
   useEffect(() => {
