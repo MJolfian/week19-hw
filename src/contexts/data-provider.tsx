@@ -9,7 +9,7 @@ const initialState : IDataState = {departments : [], employees : []};
 export const DataContext = createContext<IDataContext>({dispatch : () => {}, state : initialState})
 const DataProvider = ({children} : {children : ReactNode}) => {
     const [state, dispatch] = useReducer(reducer, initialState, initial => {
-        const savedState = localStorage.getItem('state');
+        const savedState = localStorage.getItem('departments-employees-data');
         try {
          return savedState ? JSON.parse(savedState) : initial;   // or : JSON.parse(savedState) as IDataState
         } catch (error) {
@@ -19,7 +19,7 @@ const DataProvider = ({children} : {children : ReactNode}) => {
     })
 
     useEffect(() => {
-        localStorage.setItem('state', JSON.stringify(state));
+        localStorage.setItem('departments-employees-data', JSON.stringify(state));
     }, [state])
 
     return (
