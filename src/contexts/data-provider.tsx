@@ -11,10 +11,10 @@ const DataProvider = ({children} : {children : ReactNode}) => {
     const [state, dispatch] = useReducer(reducer, initialState, initial => {
         const savedState = localStorage.getItem('state');
         try {
-         return savedState ? JSON.parse(savedState) : initial;   
+         return savedState ? JSON.parse(savedState) : initial;   // or : JSON.parse(savedState) as IDataState
         } catch (error) {
             console.log(error);
-            
+            return initial;
         }
     })
 

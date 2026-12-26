@@ -40,7 +40,7 @@ export default function EmployeesForm () {
           <div className="flex items-center gap-x-2 grow sm:flex-1">
             <label htmlFor="dep" className="text-sm font-medium text-gray-700">department:</label>
           <select name="department" id="dep" value={filter.department} onChange={event => setFilter(prev => ({...prev, department : Number(event.target.value)}))} className="text-sm border border-gray-200 pl-2 py-1 rounded-sm w-full focus:border-black">
-            <option value='0'>select department</option>
+            <option value='0'>all department</option>
             {state.departments.map(item => {
               return <option key={item.id} value={item.id}>{item.name}</option>
             })}

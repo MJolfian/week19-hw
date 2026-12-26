@@ -5,6 +5,8 @@ import ModalDepartmentDelete from "./modal-delete-department";
 import ModalDepartmentAdd from "./modal-add-department";
 import { activeModalContext } from "../../contexts/modal-department-provider";
 import { DataContext } from "../../contexts/data-provider";
+import ModalEmployeeAdd from "./modal-add-employee";
+import ModalEmployeeDelete from "./modal-delete-employee";
 
 
 
@@ -62,6 +64,8 @@ export default function DepartmentsList () {
         }
         {activeModal.type === 'deleteD' && <ModalDepartmentDelete setActiveModal={setActiveModal}/>}
         {(activeModal.type === 'addD' || activeModal.type === 'editD') && <ModalDepartmentAdd activeModalProps={{activeModal : activeModal, setActiveModal : setActiveModal}}/>}
+        {(activeModal.type === 'addE' || activeModal.type === 'editE') && <ModalEmployeeAdd/>}
+        {(activeModal.type === 'deleteE') && <ModalEmployeeDelete setActiveModal={setActiveModal} activeModal={activeModal}/>}
     </>
     )
 }
