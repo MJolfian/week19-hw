@@ -24,7 +24,7 @@ const {register, handleSubmit, formState: { errors }, reset} = useForm<TEmployee
     if (activeModal.type === 'editE') {
       const selectedEmpForEdit = state.employees.find(emp => emp.id === activeModal.selectedId);
       if (selectedEmpForEdit) {
-        reset({name : selectedEmpForEdit?.name, email : selectedEmpForEdit?.email, departmentId : String(selectedEmpForEdit?.departmentId)})
+        reset({name : selectedEmpForEdit.name, email : selectedEmpForEdit.email, departmentId : String(selectedEmpForEdit.departmentId)})
       }
     }
   },[activeModal.selectedId, activeModal.type, state.employees, reset])
@@ -35,11 +35,10 @@ const {register, handleSubmit, formState: { errors }, reset} = useForm<TEmployee
     if (activeModal.type === 'editE') {
       if (activeModal.selectedId === null) return;
       dispatch({type : 'editE', payload : {...data, id : activeModal.selectedId}})
-      setActiveModal({type : null, selectedId : null})
     } else {
       dispatch({type : 'addE', payload : data})
-      setActiveModal({type : null, selectedId : null})
     }
+    setActiveModal({type : null, selectedId : null})
     // console.log(data.departmentId , typeof data.departmentId);
     
   }
@@ -104,7 +103,6 @@ const {register, handleSubmit, formState: { errors }, reset} = useForm<TEmployee
             </label>
 
             <select {...register('departmentId')}
-              defaultValue=""
               className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-600 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               // required
             >

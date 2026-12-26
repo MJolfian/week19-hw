@@ -27,11 +27,10 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or
     if (activeModalProps.activeModal.type === 'editD') {
       if (activeModalProps.activeModal.selectedId === null) return;
       dispatch({type : "editD", payload : {name : data.name, id : activeModalProps.activeModal.selectedId}})
-      activeModalProps.setActiveModal({type : null, selectedId : null});
     } else {
       dispatch({type : "addD", payload : data})
-      activeModalProps.setActiveModal({type : null, selectedId : null});
     }
+    activeModalProps.setActiveModal({type : null, selectedId : null});
     
   }
 

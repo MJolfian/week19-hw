@@ -14,22 +14,6 @@ export default function DepartmentsList () {
     const {activeModal, setActiveModal} = useContext(activeModalContext);
     const {state} = useContext(DataContext)
 
-  function specifyDepartmentName (id : number) {
-    switch (id) {
-        case 1:
-            return 'Health & Safety'
-            break;
-        case 2:
-            return 'IT'
-            break;
-        case 3:
-            return 'Finance'
-            break;
-        default:
-            return undefined
-    }
-  }
-
   function specifySelectedDepartmentId (id : number) {
 
     setSelectedDepartmentId(prev => {
@@ -41,7 +25,6 @@ export default function DepartmentsList () {
         return [...prev, id]; // or:  return [...selectedDepartmentId, id]
     })
     }
-  console.log(selectedDepartmentId);
   
     return (
     <>
