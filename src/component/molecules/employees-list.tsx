@@ -11,6 +11,7 @@ export default function EmployeesList () {
   const {state} = useContext(DataContext)
   const {activeModal, setActiveModal} = useContext(activeModalContext)
   const {filter} = useContext(FilterContext);
+  
   const filteredEmp = state.employees.filter(emp => {
     const matchesSearch = emp.name.toLowerCase().includes(filter.search.toLowerCase()) || emp.email.toLowerCase().includes(filter.search.toLowerCase());
     const matchesDepartment = filter.department === 0 || filter.department === emp.departmentId;
