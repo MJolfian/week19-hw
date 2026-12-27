@@ -43,7 +43,7 @@ const {register, handleSubmit, formState: { errors }, reset} = useForm<TEmployee
     
   }
 
-  console.log(errors);
+  // console.log(errors);
   
   return (
     <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal({type : null, selectedId : null})}>

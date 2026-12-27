@@ -23,7 +23,6 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or
   const {state, dispatch} = useContext(DataContext)
 
   function onSubmit (data : TModalAddDepartmentFormValues) {
-    console.log(data);
     if (activeModalProps.activeModal.type === 'editD') {
       if (activeModalProps.activeModal.selectedId === null) return;
       dispatch({type : "editD", payload : {name : data.name, id : activeModalProps.activeModal.selectedId}})
