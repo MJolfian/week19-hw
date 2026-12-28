@@ -16,3 +16,6 @@ const departmentSlice = createSlice({
         deleteDepartment : (state, action) => {...state, departments : state.departments.filter(d => d.id !== action.payload), employees : state.employees.filter(e => e.departmentId !== action.payload)}
     }
 })
+
+export {addDepartment, editDepartment, deleteDepartment} = departmentSlice.actions;
+export default departmentSlice.reducer;
