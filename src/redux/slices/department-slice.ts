@@ -1,21 +1,25 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 const nextId = (item : {id : number}[]) => Math.max(0, ...item.map(d => d.id)) + 1
-const initialState = {id : 0, name : ''}
+const initialState : IDepartment[] = [];
 
 const departmentSlice = createSlice({
     name : 'department',
     initialState,
     reducers : {
-        addDepartment : (state, action) => {
-            return {...state, departments : [...state.departments, {name : action.payload.name, id : nextId(state.departments)}]}
+        addDepartment : (state : IDepartment[], action : PayloadAction<Omit<IDepartment, 'id'>>) => {
+            state.push({...action.payload, id : nextId(state)})
         },
-        editDepartment (state, action) {
-            return {...state, departments : state.departments.map(d => d.id !== action.payload.id ? d : action.payload)}
-        },
-        deleteDepartment : (state, action) => {...state, departments : state.departments.filter(d => d.id !== action.payload), employees : state.employees.filter(e => e.departmentId !== action.payload)}
+
+            // return [...state, {name : action.payload.name, id : nextId(state)}] // or:
+            // return [...state, {...action.payload, id : nextId(state)}]
+        // },
+        editDepartment (state : IDepartment[], action : PayloadAction<IDepartment>) {
+            return [...state.map(d => d.id !== action.payload.id ? d : action.payload)]
+            },
+        // deleteDepartment : (state : IDepartment[], action : PayloadAction<number>) => [...state, state.filter(d => d.id !== action.payload), employees : state.employees.filter(e => e.departmentId !== action.payload)]
     }
 })
 
-export {addDepartment, editDepartment, deleteDepartment} = departmentSlice.actions;
+export const {addDepartment, editDepartment} = departmentSlice.actions;
 export default departmentSlice.reducer;
