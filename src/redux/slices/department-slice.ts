@@ -7,19 +7,20 @@ const departmentSlice = createSlice({
     name : 'department',
     initialState,
     reducers : {
-        addDepartment : (state : IDepartment[], action : PayloadAction<Omit<IDepartment, 'id'>>) => {
+        addD : (state, action : PayloadAction<Omit<IDepartment, 'id'>>) => {
             state.push({...action.payload, id : nextId(state)})
-        },
+        
 
             // return [...state, {name : action.payload.name, id : nextId(state)}] // or:
             // return [...state, {...action.payload, id : nextId(state)}]
-        // },
-        editDepartment (state : IDepartment[], action : PayloadAction<IDepartment>) {
-            return [...state.map(d => d.id !== action.payload.id ? d : action.payload)]
+        },
+        editD (state, action : PayloadAction<IDepartment>) {
+            return state.map(d => d.id !== action.payload.id ? d : action.payload); // or: 👇
+            // return [...state.map(d => d.id !== action.payload.id ? d : action.payload)]
             },
         // deleteDepartment : (state : IDepartment[], action : PayloadAction<number>) => [...state, state.filter(d => d.id !== action.payload), employees : state.employees.filter(e => e.departmentId !== action.payload)]
     }
 })
 
-export const {addDepartment, editDepartment} = departmentSlice.actions;
+export const {addD, editD} = departmentSlice.actions;
 export default departmentSlice.reducer;

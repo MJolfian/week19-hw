@@ -8,6 +8,8 @@ import { useForm } from "react-hook-form";
 import { modalAddDepartmentValidationSchema, type TModalAddDepartmentFormValues } from "../../validation/modal-add-validation.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { DataContext } from "../../contexts/data-provider.tsx";
+import { useAppDispatch, useAppSelector } from "../../redux/hooks.ts";
+import { addD } from "../../redux/slices/department-slice.ts";
 
 export interface IAddModal {
   // setActiveModal : Dispatch<SetStateAction<TModal>>,
@@ -20,7 +22,9 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or
   const {register, handleSubmit, formState : {errors}, reset} = useForm<TModalAddDepartmentFormValues>({
     resolver : zodResolver(modalAddDepartmentValidationSchema)
   });
-  const {state, dispatch} = useContext(DataContext)
+  // const {state, dispatch} = useContext(DataContext)
+  const department = useAppSelector(state => state.department);
+      const dispatch = useAppDispatch();
 
   function onSubmit (data : TModalAddDepartmentFormValues) {
     if (activeModalProps.activeModal.type === 'editD') {
@@ -28,15 +32,16 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or
       dispatch({type : "editD", payload : {name : data.name, id : activeModalProps.activeModal.selectedId}})
     } else {
       dispatch({type : "addD", payload : data})
+      dispatch(addD)
     }
     activeModalProps.setActiveModal({type : null, selectedId : null});
   }
 
   useEffect(() => {
     if (activeModalProps.activeModal.type === 'editD') {
-      reset({name : state.departments.find(item => item.id === activeModalProps.activeModal.selectedId)?.name ?? ''});
+      reset({name : department.find(item => item.id === activeModalProps.activeModal.selectedId)?.name ?? ''});
     }
-  },[activeModalProps.activeModal.type, activeModalProps.activeModal.selectedId, state.departments, reset])
+  },[activeModalProps.activeModal.type, activeModalProps.activeModal.selectedId, department, reset])
   
   return (
     <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => activeModalProps.setActiveModal({type : null, selectedId : null})}>
