@@ -2,7 +2,12 @@ import { configureStore } from "@reduxjs/toolkit";
 import departmentReducer from './slices/department-slice'
 import employeeReducer from './slices/employee-slice'
 
-const loadState = () => {
+type TPreloadedState = {
+  department: IDepartment[];
+  employee: IEmployee[];
+};
+
+const loadState = (): TPreloadedState | undefined => {
     try {
         const savedState = localStorage.getItem('departments-employees-data');
         if (!savedState) return undefined;
