@@ -9,7 +9,7 @@ const employeeSlice = createSlice({
     initialState,
     reducers : {
         addE : (state, action : PayloadAction<Omit<IEmployee, 'id'>>) => [...state, {id : nextId(state), ...action.payload}],
-        editE : (state, action : PayloadAction<IEmployee>) => state.map(e => e.id !== action.payload.id ? e : action.payload),
+        editE : (state, action : PayloadAction<IEmployee>) => state.map(e => e.id === action.payload.id ?  action.payload : e),
         deleteE : (state, action : PayloadAction<number>) => state.filter(e => e.id !== action.payload)
     }
     })

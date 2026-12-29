@@ -11,6 +11,7 @@ const initialState : IDataState = {departments : [], employees : []};
 export const DataContext = createContext<IDataContext>({dispatch : () => {}, state : initialState})
 
 const DataProvider = ({children} : {children : ReactNode}) => {
+    
     const [state, dispatch] = useReducer(reducer, initialState, initial => {
         const savedState = localStorage.getItem('departments-employees-data');
         try {
