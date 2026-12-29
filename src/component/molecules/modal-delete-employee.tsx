@@ -5,6 +5,8 @@ import { IoWarningOutline } from "react-icons/io5";
 import { type TModal } from "../../contexts/modal-department-provider.tsx";
 import { useContext, type Dispatch, type SetStateAction } from "react";
 import { DataContext } from "../../contexts/data-provider.tsx";
+import { useAppDispatch } from "../../redux/hooks.ts";
+import { deleteE } from "../../redux/slices/employee-slice.ts";
 
 export interface IDeleteModal {
   activeModal : TModal,
@@ -13,7 +15,9 @@ export interface IDeleteModal {
 
 const ModalEmployeeDelete : React.FC<IDeleteModal> = ({activeModal, setActiveModal}) => {
 
-  const {dispatch} = useContext(DataContext);
+  // const {dispatch} = useContext(DataContext);
+  const dispatch = useAppDispatch();
+
 
   return (
     <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal({type : null, selectedId : null})}>
@@ -41,7 +45,7 @@ const ModalEmployeeDelete : React.FC<IDeleteModal> = ({activeModal, setActiveMod
         <div className="flex gap-3">
           <button className="flex grow items-center justify-center gap-2 rounded-lg bg-red-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 active:scale-95 cursor-pointer" onClick={() => {
             if (activeModal.selectedId === null) return;
-            dispatch({type : 'deleteE', payload : activeModal.selectedId});
+            dispatch(deleteE(activeModal.selectedId));
             setActiveModal({type : null, selectedId : null})
           }}>
             <FaRegTrashAlt/>

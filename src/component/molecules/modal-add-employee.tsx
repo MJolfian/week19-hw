@@ -6,7 +6,8 @@ import { activeModalContext } from "../../contexts/modal-department-provider";
 import { useForm } from "react-hook-form";
 import { modalAddEmployeeValidationSchema, type TEmployeeInput, type TEmployeeOutput } from "../../validation/modal-add-validation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { DataContext } from "../../contexts/data-provider";
+import { useAppDispatch, useAppSelector } from "../../redux/hooks";
+import { addE, editE } from "../../redux/slices/employee-slice";
 
 
 const ModalEmployeeAdd = () => {
@@ -18,25 +19,28 @@ const {register, handleSubmit, formState: { errors }, reset} = useForm<TEmployee
     // reValidateMode: 'onChange' // by default is onChange
 });
   const {activeModal, setActiveModal} = useContext(activeModalContext);
-  const {state, dispatch} = useContext(DataContext);
+  // const {state, dispatch} = useContext(DataContext);
+  const department = useAppSelector(state => state.department)
+  const employee = useAppSelector(state => state.employee)
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (activeModal.type === 'editE') {
-      const selectedEmpForEdit = state.employees.find(emp => emp.id === activeModal.selectedId);
+      const selectedEmpForEdit = employee.find(emp => emp.id === activeModal.selectedId);
       if (selectedEmpForEdit) {
         reset({name : selectedEmpForEdit.name, email : selectedEmpForEdit.email, departmentId : String(selectedEmpForEdit.departmentId)})
       }
     }
-  },[activeModal.selectedId, activeModal.type, state.employees, reset])
+  },[activeModal.selectedId, activeModal.type, employee, reset])
 
   
   function onSubmit (data : TEmployeeOutput) {
     // console.log('submitted');
     if (activeModal.type === 'editE') {
       if (activeModal.selectedId === null) return;
-      dispatch({type : 'editE', payload : {...data, id : activeModal.selectedId}})
+      dispatch(editE({...data, id : activeModal.selectedId}))
     } else {
-      dispatch({type : 'addE', payload : data})
+      dispatch(addE(data));
     }
     setActiveModal({type : null, selectedId : null})
     // console.log(data.departmentId , typeof data.departmentId);
@@ -107,7 +111,7 @@ const {register, handleSubmit, formState: { errors }, reset} = useForm<TEmployee
               // required
             >
               <option value=''>select department</option>
-              {state.departments.map(item => {
+              {department.map(item => {
               return <option key={item.id} value={item.id}>{item.name}</option>
             })}
             </select>

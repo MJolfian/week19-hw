@@ -2,12 +2,11 @@
 import { FaBuilding } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import type { IActiveModalContext } from "../../contexts/modal-department-provider.tsx";
-import { useContext, useEffect } from "react";
+import { useEffect } from "react";
 import type React from "react";
 import { useForm } from "react-hook-form";
 import { modalAddDepartmentValidationSchema, type TModalAddDepartmentFormValues } from "../../validation/modal-add-validation.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { DataContext } from "../../contexts/data-provider.tsx";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks.ts";
 import { addD } from "../../redux/slices/department-slice.ts";
 
@@ -24,15 +23,15 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or
   });
   // const {state, dispatch} = useContext(DataContext)
   const department = useAppSelector(state => state.department);
-      const dispatch = useAppDispatch();
+  const dispatch = useAppDispatch();
 
   function onSubmit (data : TModalAddDepartmentFormValues) {
     if (activeModalProps.activeModal.type === 'editD') {
       if (activeModalProps.activeModal.selectedId === null) return;
       dispatch({type : "editD", payload : {name : data.name, id : activeModalProps.activeModal.selectedId}})
     } else {
-      dispatch({type : "addD", payload : data})
-      dispatch(addD)
+      // dispatch({type : "addD", payload : data})
+      dispatch(addD({...data}))
     }
     activeModalProps.setActiveModal({type : null, selectedId : null});
   }

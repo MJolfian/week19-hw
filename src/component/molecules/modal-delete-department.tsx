@@ -5,6 +5,7 @@ import { IoWarningOutline } from "react-icons/io5";
 import { activeModalContext, type TModal } from "../../contexts/modal-department-provider.tsx";
 import { useContext, type Dispatch, type SetStateAction } from "react";
 import { DataContext } from "../../contexts/data-provider.tsx";
+import { useAppDispatch } from "../../redux/hooks.ts";
 
 export interface IDeleteModal {
   setActiveModal : Dispatch<SetStateAction<TModal>>
@@ -12,6 +13,7 @@ export interface IDeleteModal {
 
 const ModalDepartmentDelete : React.FC<IDeleteModal> = ({setActiveModal}) => {
   const {dispatch} = useContext(DataContext);
+  // const dispatch = useAppDispatch();
   const {activeModal} = useContext(activeModalContext);
   return (
     <section className="fixed inset-0 z-50 flex h-dvh w-screen items-center justify-center bg-black/40 px-5 backdrop-blur-sm" onClick={() => setActiveModal({type : null, selectedId : null})}>
