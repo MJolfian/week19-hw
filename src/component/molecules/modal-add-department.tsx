@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 import { modalAddDepartmentValidationSchema, type TModalAddDepartmentFormValues } from "../../validation/modal-add-validation.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks.ts";
-import { addD } from "../../redux/slices/department-slice.ts";
+import { addD, editD } from "../../redux/slices/department-slice.ts";
 
 export interface IAddModal {
   // setActiveModal : Dispatch<SetStateAction<TModal>>,
@@ -28,7 +28,7 @@ const ModalDepartmentAdd : React.FC<IAddModal> = ({activeModalProps}) => { // or
   function onSubmit (data : TModalAddDepartmentFormValues) {
     if (activeModalProps.activeModal.type === 'editD') {
       if (activeModalProps.activeModal.selectedId === null) return;
-      dispatch({type : "editD", payload : {name : data.name, id : activeModalProps.activeModal.selectedId}})
+      dispatch(editD({name : data.name, id : activeModalProps.activeModal.selectedId})
     } else {
       // dispatch({type : "addD", payload : data})
       dispatch(addD({...data}))
