@@ -5,6 +5,13 @@ import Main from './component/organisms/main-or-body'
 
 function App() {
 
+//   let value: unknown = "Hello";
+
+// console.log(value.toUpperCase()); // خطا
+// if (typeof value === "string") {
+//     console.log(value.toUpperCase());
+// }
+
   return (
     <>
     <TabNameProvider>
