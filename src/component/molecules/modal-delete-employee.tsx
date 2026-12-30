@@ -3,8 +3,7 @@ import type React from "react";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { IoWarningOutline } from "react-icons/io5";
 import { type TModal } from "../../contexts/modal-department-provider.tsx";
-import { useContext, type Dispatch, type SetStateAction } from "react";
-import { DataContext } from "../../contexts/data-provider.tsx";
+import { type Dispatch, type SetStateAction } from "react";
 import { useAppDispatch } from "../../redux/hooks.ts";
 import { deleteE } from "../../redux/slices/employee-slice.ts";
 

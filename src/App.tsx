@@ -10,9 +10,7 @@ function App() {
     <TabNameProvider>
         <Header/>
         <ModalDepartmentProvider>
-          {/* <DataProvider> */}
           <Main/>
-          {/* </DataProvider> */}
         </ModalDepartmentProvider>
     </TabNameProvider>
     </>
