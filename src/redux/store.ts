@@ -2,12 +2,14 @@ import { configureStore } from "@reduxjs/toolkit";
 import departmentReducer from './slices/department-slice'
 import employeeReducer from './slices/employee-slice'
 
-type TPreloadedState = {
-  department: IDepartment[];
-  employee: IEmployee[];
-};
+// these commented code prevent the type error for department
+// type TPreloadedState = {
+//   department: IDepartment[];
+//   employee: IEmployee[];
+// };
 
-const loadState = (): TPreloadedState | undefined => {
+// const loadState = (): TPreloadedState | undefined => {
+const loadState = () => {
     try {
         const savedState = localStorage.getItem('departments-employees-data');
         if (!savedState) return undefined;
